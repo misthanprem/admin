@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prem Misthan — Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#742A32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PM Admin">
+<meta name="application-name" content="Prem Misthan Admin">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="apple-touch-icon" href="admin-icon-512.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%23551D23%27%2F%3E%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27456%27%20height%3D%27456%27%20rx%3D%2776%27%20fill%3D%27none%27%20stroke%3D%27%23C6A15B%27%20stroke-width%3D%2710%27%2F%3E%3Ctext%20x%3D%27256%27%20y%3D%27300%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%27190%27%20font-weight%3D%27bold%27%20fill%3D%27%23E5CFA2%27%20text-anchor%3D%27middle%27%3EPM%3C%2Ftext%3E%3Ctext%20x%3D%27256%27%20y%3D%27385%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2752%27%20fill%3D%27%23FFF9F1%27%20text-anchor%3D%27middle%27%3EADMIN%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--burg:#742A32;--dburg:#551D23;--cream:#FFF9F1;--gold:#C6A15B;--sgold:#E5CFA2;--cocoa:#38271F;--muted:#6E5A50;--border:#E9DFD2;--green:#1e7b34;--red:#b3261e}
+body{margin:0;font-family:Inter,system-ui,'Noto Sans Devanagari',sans-serif;background:#221214;color:var(--cocoa)}
+.shell{max-width:760px;margin:0 auto;background:var(--cream);min-height:100vh;padding-bottom:84px;box-shadow:0 0 40px rgba(0,0,0,.4)}
+h1,h2,.serif{font-family:'Playfair Display',Georgia,serif}
+header{background:linear-gradient(160deg,var(--burg),var(--dburg));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 16px;border-radius:0 0 22px 22px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+header h1{margin:0;font-size:25px}header .tag{color:var(--sgold);font-size:13px;margin-top:3px}
+#sndBtn{background:transparent;border:1.5px solid var(--gold);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+#sndBtn.on{background:var(--gold);color:#3a2a12}
+.hbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#notifBtn{background:transparent;border:1.5px solid var(--gold);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+#notifBtn.on{background:var(--gold);color:#3a2a12}
+#alarmBar{position:fixed;left:50%;transform:translateX(-50%);top:0;width:100%;max-width:760px;z-index:400;background:var(--red);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 16px;text-align:center;font-weight:800;font-size:18px;cursor:pointer;display:none;box-shadow:0 6px 24px rgba(0,0,0,.45);animation:alarmPulse .6s infinite alternate}
+#alarmBar small{display:block;font-size:13px;font-weight:600;margin-top:4px}
+@keyframes alarmPulse{from{background:#b3261e}to{background:#7a130e}}
+.storebar{display:flex;gap:8px;margin-top:14px}
+.storebar button{flex:1;border:1.5px solid var(--gold);background:transparent;color:#fff;border-radius:12px;padding:11px 4px;font-weight:800;font-size:14px;cursor:pointer}
+.storebar button.on{background:var(--gold);color:#3a2a12}
+#storeStatus{font-size:13px;color:var(--sgold);margin-top:9px;font-weight:600}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;background:#fff;border-top:1px solid var(--border);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:0;padding:9px 0 11px;font-size:12px;color:var(--muted);cursor:pointer;position:relative}
+.tabs button .ic{display:block;font-size:21px;line-height:1.2}
+.tabs button.on{color:var(--burg);font-weight:800}
+.badge{position:absolute;top:2px;right:calc(50% - 24px);background:var(--burg);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;font-weight:800}
+.view{display:none}.view.on{display:block}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 8px}
+.sec h2{margin:0;font-size:23px}.sec span{color:var(--muted);font-size:13px}
+.pad{padding:0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 6px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--burg);margin-top:2px}
+.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 16px 12px}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.oid{font-weight:800;color:var(--burg)}
+.meta{color:var(--muted);font-size:13px;margin:3px 0}
+.items{font-size:14px;margin:8px 0;line-height:1.6}
+.cakeMsg{display:inline-block;background:#fff3cd;border:1px solid #f0d27a;color:#664d03;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;margin:2px 0 4px 10px}
+.money{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;border-top:1px dashed var(--border);padding-top:9px}
+.money b{color:var(--burg)}
+.payBadge{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800}.payBadge.full{background:#e6f6ec;color:#147a3d;border:1px solid #9fd8b4}.payBadge.cod{background:#fff4d6;color:#8a5a00;border:1px solid #ecd28a}
+select,input[type=text],input[type=tel],input[type=number],input[type=password],input[type=email],textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:15px;background:#fff;margin:4px 0 12px;color:var(--cocoa);font-family:inherit}
+label{font-size:13px;font-weight:700;color:var(--muted)}
+.btn{display:inline-block;background:var(--burg);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.gold{background:var(--gold);color:#3a2a12}.btn.wa{background:#25D366;color:#06351a}
+.btn.ghost{background:#fff;color:var(--burg);border:1.5px solid var(--burg)}
+.btn.danger{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn.small{padding:8px 11px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.55}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{flex:1}
+.status{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.st-new{background:#fff3cd;color:#8a6d00}.st-confirmed{background:#e3f0ff;color:#1558a6}
+.st-preparing{background:#ffe8d6;color:#a64d00}.st-out{background:#e8e0ff;color:#5b3ea8}
+.st-delivered{background:#e6f4ea;color:var(--green)}.st-cancelled{background:#fbe9e7;color:var(--red)}
+.searchbar{margin:4px 16px 0;background:#fff;border:1px solid var(--border);border-radius:14px;display:flex;align-items:center;padding:0 14px}
+.searchbar input{border:0;outline:0;flex:1;padding:14px 8px;font-size:15px;background:transparent}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 10px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--cocoa)}
+.pill.on{background:var(--burg);color:#fff;border-color:var(--burg)}
+.prow{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;margin:0 16px 10px}
+.prow img{width:62px;height:62px;border-radius:12px;object-fit:cover;background:#f3e9dc}
+.prow .grow{flex:1;min-width:0}.prow b{font-size:15px}
+.tgl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--muted);margin-top:5px}
+.switch{position:relative;width:42px;height:24px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.sl{position:absolute;inset:0;background:#d8c9b8;border-radius:999px;transition:.2s;cursor:pointer}
+.sl:before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.sl{background:var(--green)}
+.switch input:checked+.sl:before{transform:translateX(18px)}
+.modal{position:fixed;inset:0;background:rgba(34,18,20,.62);z-index:100;display:none;overflow-y:auto}
+.modal.on{display:block}
+.sheet{background:var(--cream);max-width:560px;margin:26px auto;border-radius:20px;padding:20px 18px 26px}
+.sheet h2{margin:0 0 14px;font-size:23px}
+.vrow{display:flex;gap:6px;align-items:flex-start}.vrow input{margin-bottom:8px;padding:10px 8px;font-size:14px}.vrow .rm{flex:0 0 38px;height:42px;margin-top:4px}
+#pinGate{position:fixed;inset:0;background:linear-gradient(160deg,var(--burg),var(--dburg));z-index:200;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.pinbox{background:var(--cream);border-radius:22px;padding:30px 24px;max-width:360px;width:100%;text-align:center}
+.pinbox h1{margin:0;font-size:26px;color:var(--dburg)}
+.pinbox p{color:var(--muted);font-size:14px}
+.pinbox{text-align:left}.pinbox h1,.pinbox p{text-align:center}.pinbox input{font-size:16px}
+.err{color:var(--red);font-size:13px;font-weight:700;min-height:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--dburg);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;z-index:300;display:none;max-width:92%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.empty{text-align:center;color:var(--muted);padding:46px 20px}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+.liveDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1e7b34;margin-right:5px;box-shadow:0 0 0 3px rgba(30,123,52,.18)}
+.staleDot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d97706;margin-right:5px}
+#liveMapFrame{width:100%;height:52vh;min-height:320px;border:0;border-radius:14px;background:#eee}
+
+/* ===== Premium polish (31 Dec) ===== */
+:root{--shadow:0 10px 28px rgba(85,29,35,.10);--shadow-sm:0 4px 14px rgba(85,29,35,.08)}
+body{background:radial-gradient(900px 500px at 50% -120px,#5a2027,#221214 65%)}
+.shell{background:linear-gradient(180deg,#FFF9F1,#FBF3E6)}
+header{background:linear-gradient(155deg,#8A3540,var(--burg) 45%,var(--dburg));border-radius:0 0 28px 28px;box-shadow:0 14px 30px rgba(85,29,35,.35);position:relative;overflow:hidden}
+header:after{content:'';position:absolute;left:16px;right:16px;bottom:10px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.85}
+header h1{font-size:29px;letter-spacing:.3px}
+header .tag{letter-spacing:.4px;text-transform:uppercase;font-size:11px;font-weight:700}
+#sndBtn,#notifBtn,#langBtn{backdrop-filter:blur(4px);transition:.2s}
+#sndBtn:active,#notifBtn:active,#langBtn:active{transform:scale(.97)}
+#langBtn{background:transparent;border:1.5px solid var(--gold);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.storebar button{transition:.2s;border-radius:14px}
+.storebar button.on{box-shadow:0 6px 16px rgba(198,161,91,.45)}
+#syncStatus{font-size:11px;color:var(--sgold);opacity:.85;margin-top:4px;font-weight:600}
+.sec h2{font-size:26px;color:var(--dburg)}
+.stats{grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border-radius:18px;padding:14px 8px;box-shadow:var(--shadow-sm);border-color:#EFE3D2;background:linear-gradient(180deg,#fff,#FFFDF8)}
+.stat b{font-size:22px}
+.card,.prow{border-radius:20px;box-shadow:var(--shadow-sm);border-color:#EFE3D2}
+.card{padding:16px}
+.prow{padding:12px;transition:.2s}
+.prow img{width:68px;height:68px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.oid{font-size:16px}
+.status{padding:5px 13px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.st-refunded{background:#f3e8fd;color:#6a1b9a}
+.st-unknown{background:#eee;color:#555}
+.btn{border-radius:14px;box-shadow:0 6px 16px rgba(116,42,50,.22);transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost,.btn.danger{box-shadow:none}
+.btn.gold{box-shadow:0 6px 16px rgba(198,161,91,.4)}
+.pill{padding:9px 15px;box-shadow:var(--shadow-sm)}
+.pill.on{box-shadow:0 6px 14px rgba(116,42,50,.3)}
+.searchbar{border-radius:16px;box-shadow:var(--shadow-sm)}
+select,input[type=text],input[type=tel],input[type=number],input[type=password],input[type=email],input[type=url],textarea{border-radius:14px;transition:.15s}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.tabs{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 -8px 24px rgba(85,29,35,.12)}
+.tabs button.on{position:relative}
+.tabs button.on:after{content:'';position:absolute;left:30%;right:30%;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+.modal{background:rgba(34,18,20,.68);backdrop-filter:blur(3px)}
+.sheet{border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#pinGate{background:radial-gradient(700px 420px at 50% -80px,#8A3540,var(--dburg) 70%)}
+.pinbox{border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.4);border:1px solid var(--sgold)}
+.empty{font-size:15px;line-height:1.6}
+.rateChip{display:inline-block;background:#fff8e1;border:1px solid #f0d27a;color:#7a5b00;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-top:4px}
+.rateNew{background:#e6f4ea;border-color:#b7dfc2;color:var(--green)}
+.timeline{margin:12px 0 4px;padding:12px 14px;background:#FFFDF8;border:1px solid #EFE3D2;border-radius:16px}
+.timeline h4{margin:0 0 8px;font-size:13px;color:var(--dburg);letter-spacing:.3px;text-transform:uppercase}
+.tlRow{display:flex;gap:10px;align-items:flex-start;position:relative;padding:0 0 10px 2px}
+.tlRow:last-child{padding-bottom:0}
+.tlRow:before{content:'';position:absolute;left:6px;top:14px;bottom:-2px;width:2px;background:#e3d5c2}
+.tlRow.done:before{background:#2e9e4f}
+.tlRow:last-child:before{display:none}
+.tlDot{width:12px;height:12px;border-radius:50%;background:#d8c9b8;flex:0 0 auto;margin-top:2px;z-index:1}
+.tlRow.done .tlDot{background:#2e9e4f;box-shadow:0 0 0 3px rgba(46,158,79,.18)}
+.tlRow.bad .tlDot{background:var(--red);box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.tlRow b{font-size:13px;display:block}
+.tlRow span{font-size:12px;color:var(--muted)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card,.prow,.stat{animation:fadeUp .35s ease both}
+@media(prefers-reduced-motion:reduce){.card,.prow,.stat{animation:none}}
+</style></head><body>
+<div id="pinGate"><div class="pinbox"><div style="text-align:right"><button id="langBtnGate" onclick="toggleLang()" style="background:#fff;border:1.5px solid var(--gold);color:var(--burg);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer">हिन्दी</button></div>
+ <div style="font-size:42px">🔐</div>
+ <h1>Prem Misthan</h1><p data-i18n-html="loginSub"><b>Admin Login</b> — only for the shop owner.<br>Enter your email and password.</p>
+ <label data-i18n="adminEmail">Admin Email</label>
+ <input type="email" id="loginEmail" autocomplete="username" placeholder="you@email.com" data-i18n-ph="emailPh">
+ <label data-i18n="password">Password</label>
+ <input type="password" id="loginPass" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()">
+ <div class="err" id="pinErr"></div>
+ <button class="btn" style="width:100%" id="loginBtn" onclick="login()" data-i18n="loginBtn">Login</button>
+ <p class="note" style="margin-top:12px" data-i18n="loginNote">Your password is checked securely and is never saved on this page. Do not share this Admin page link with any customer.</p>
+</div></div>
+
+<div class="shell" id="app" style="display:none">
+<header>
+ <div class="hrow">
+  <div><h1>Prem Misthan</h1><div class="tag" data-i18n="tagline">Admin Panel • Orders • Products • Settings</div></div>
+  <div class="hbtns">
+   <button id="langBtn" onclick="toggleLang()">हिन्दी</button>
+   <button id="sndBtn" class="on" onclick="toggleSound()">🔔 Sound ON</button>
+   <button id="alarmTestBtn" onclick="testAlarm()" data-i18n="alarmTestBtn">🔊 Test Alarm</button>
+   <button id="notifBtn" onclick="enableNotifications()">📲 Turn ON notifications</button>
+  </div>
+ </div>
+ <div class="storebar">
+  <button id="stAuto" onclick="setStore('auto')" data-i18n="storeAuto">🕙 Auto (10–8)</button>
+  <button id="stOpen" onclick="setStore('open')" data-i18n="storeOpen">🟢 OPEN</button>
+  <button id="stPaused" onclick="setStore('paused')" data-i18n="storePaused">⏸ PAUSED</button>
+ </div>
+ <div id="storeStatus"></div><div id="syncStatus"></div>
+</header>
+
+<main id="view-orders" class="view on">
+ <div class="sec"><h2 data-i18n="orders">Orders</h2><span id="orderCount"></span></div>
+ <div class="searchbar">🔍<input id="oq" oninput="renderOrders()" placeholder="Search order, name or phone..." data-i18n-ph="orderSearchPh"></div>
+ <div class="stats" id="orderStats"></div>
+ <div class="pills" id="orderFilters"></div>
+ <div id="orderList"></div>
+</main>
+
+<main id="view-products" class="view">
+ <div class="sec"><h2 data-i18n="products">Products</h2><span id="prodCount"></span></div>
+ <div class="searchbar">🔍<input id="pq" oninput="renderProducts()" placeholder="Search item or number (P-225)..." data-i18n-ph="prodSearchPh"></div>
+ <div class="pills" id="pills"></div>
+ <div class="pad" style="margin:6px 0 14px"><button class="btn gold" style="width:100%" onclick="openEdit(-1)" data-i18n="addItem">➕ Add New Item</button></div>
+ <div id="prodList"></div>
+</main>
+
+<main id="view-settings" class="view">
+ <div class="sec"><h2 data-i18n="settings">Settings</h2></div>
+ <div class="card">
+  <label data-i18n="shopName">Shop name</label><input type="text" id="sName">
+  <label data-i18n="waNumber">WhatsApp number (order alerts)</label><input type="tel" id="sWa" maxlength="13">
+  <label data-i18n="address">Address</label><textarea id="sAddr" rows="2"></textarea>
+  <label data-i18n="freeDelMin">Free delivery minimum order (₹)</label><input type="number" id="sMin">
+  <label data-i18n="smallFee">Delivery charge below minimum order (₹)</label><input type="number" id="sSmallFee">
+  <label data-i18n="timing">Timings</label><input type="text" id="sTimings">
+  <button class="btn" style="width:100%" onclick="saveSettings()" data-i18n="saveSettings">Save Settings</button>
+  <p class="note" data-i18n-html="settingsNote">These settings are connected to the customer website — changes here update the customer site too. Delivery is <b>FREE</b> above the minimum order, and the charge above applies below it.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0" data-i18n="adminAccount">🔐 Admin Account</h3>
+  <p class="note"><span data-i18n="loginLabel">Login:</span> <b id="adminEmailShow">—</b><br><span data-i18n="passChangeNote">To change the password, go to Firebase Console &gt; Authentication &gt; Users.</span></p>
+  <button class="btn ghost" style="width:100%" onclick="deleteAdminPin()" data-i18n="deletePin">Delete Old adminPin from Database</button>
+  <p class="note" data-i18n="deletePinNote">Do this once after secure login is working, before pasting the rules — settings are visible to customers, so the old PIN must not stay there.</p>
+ </div>
+
+ <div class="card">
+  <h3 style="margin-top:0" data-i18n="promoTitleH">📣 Send Notification to Everyone (Promo)</h3>
+  <p class="note"><span data-i18n-html="promoIntro">Choose a ready message or write your own, then tap the button — <b>all customers with notifications ON</b> will get it in about 1 minute.</span> <span id="promoCount"></span></p>
+  <label data-i18n="promoPresetLbl">Choose a ready message</label>
+  <select id="promoPreset" onchange="fillPromoPreset()"></select>
+  <label data-i18n="titleLbl">Title</label><input type="text" id="promoTitle" maxlength="80">
+  <label data-i18n="messageLbl">Message</label><textarea id="promoBody" rows="2" maxlength="180"></textarea>
+  <label data-i18n="photoLbl">Photo (image link) — leave empty to send without a photo</label>
+  <input type="url" id="promoImage" placeholder="https://… photo link (ready messages add a photo automatically)" data-i18n-ph="photoPh" oninput="previewPromoImage()">
+  <img id="promoImagePreview" alt="" style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin:8px 0">
+  <p class="note" data-i18n="photoNote">📷 The photo shows big with the notification (sure on Android; on iPhone sometimes only the title and message show).</p>
+  <button class="btn gold" style="width:100%" id="promoSendBtn" onclick="sendPromo()" data-i18n="promoSend">📣 Send notification to everyone</button>
+  <p class="note" id="promoStatus"></p>
+  <p class="note" data-i18n="promoWarn">⚠️ Do not send every day — too many notifications and customers will turn them off. Send 1–2 times a week, only for special offers or festivals. This never goes automatically, only when you tap the button.</p>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0" data-i18n="alarmH">🔔 Order Alarm + Notifications</h3>
+  <p class="note" data-i18n-html="alarmIntro">When a new order comes, a <b>loud bell rings for 20 seconds</b> and a <b>notification</b> arrives on the phone.</p>
+  <div class="btnrow">
+   <button class="btn ghost" id="sndBtn2" onclick="toggleSound()">🔔 Sound ON</button>
+   <button class="btn gold" id="notifBtn2" onclick="enableNotifications()">📲 Turn ON notifications</button>
+  </div>
+  <div class="btnrow">
+   <button class="btn ghost" onclick="testAlarm()" data-i18n="soundTest">🔊 Test sound</button>
+   <button class="btn ghost" onclick="testNotification()" data-i18n="notifTest">📲 Test notification</button>
+  </div>
+ </div>
+ <div class="pad"><button class="btn danger" style="width:100%" onclick="lock()" data-i18n="logout">🔒 Lock (Logout)</button></div>
+</main>
+</div>
+
+<div class="modal" id="editModal"><div class="sheet">
+ <h2 id="editTitle">Item</h2>
+ <div style="text-align:center;margin-bottom:12px"><img id="ePhoto" onerror="this.onerror=null;this.src=IMGS.placeholder" style="width:150px;height:150px;object-fit:cover;border-radius:16px;background:#f3e9dc"></div>
+ <label data-i18n="changePhoto">Change photo (optional)</label><input type="file" id="eFile" accept="image/*" onchange="photoChosen(event)" style="margin-bottom:12px">
+ <label data-i18n="nameEn">Name (English) *</label><input type="text" id="eEn">
+ <label data-i18n="nameHi">Name (हिन्दी)</label><input type="text" id="eHi">
+ <label data-i18n="category">Category</label><select id="eCat">
+  <option value="sweets" data-i18n="catSweets">Sweets</option><option value="namkeen" data-i18n="catNamkeen">Namkeen</option>
+  <option value="cake" data-i18n="catCake">Cake</option><option value="restaurant" data-i18n="catRestaurant">Restaurant</option>
+  <option value="decoration" data-i18n="catDecoration">Decoration</option><option value="dairy" data-i18n="catDairy">Grocery</option></select>
+ <label data-i18n="descEn">Description (English)</label><input type="text" id="eDescEn">
+ <label data-i18n="descHi">Description (हिन्दी)</label><input type="text" id="eDescHi">
+ <label data-i18n="sizePrice">Size / Price (₹) / Stock (optional)</label>
+ <div id="eVars"></div>
+ <div class="btnrow" style="margin:2px 0 14px">
+  <button class="btn ghost small" onclick="addVarRow('','','')" data-i18n="addSize">➕ Add size</button>
+  <button class="btn ghost small" onclick="mithaiPreset()" data-i18n="mithaiPreset">Sweets preset 250g/500g/1kg</button>
+ </div>
+ <label style="display:flex;gap:9px;align-items:center;font-size:14px;color:var(--cocoa);margin-bottom:8px">
+  <input type="checkbox" id="eStock" style="width:19px;height:19px"> <span data-i18n="inStockLbl">In stock</span></label>
+ <label style="display:flex;gap:9px;align-items:center;font-size:14px;color:var(--cocoa);margin-bottom:16px">
+  <input type="checkbox" id="eHidden" style="width:19px;height:19px"> <span data-i18n="hiddenLbl">Hide from customers (hidden)</span></label>
+ <button class="btn" style="width:100%" id="eSave" onclick="saveItem()" data-i18n="save">Save</button>
+ <div class="btnrow">
+  <button class="btn ghost" onclick="closeEdit()" data-i18n="cancel">Cancel</button>
+  <button class="btn danger" id="eDelete" onclick="deleteItem()" data-i18n="delete">🗑 Delete</button>
+ </div>
+</div></div>
+
+<nav class="tabs" id="tabs" style="display:none">
+ <button id="tab-orders" class="on" onclick="show('orders')"><span class="ic">🧾</span><span data-i18n="orders">Orders</span><span class="badge" id="newBadge" style="display:none"></span></button>
+ <button id="tab-products" onclick="show('products')"><span class="ic">▦</span><span data-i18n="products">Products</span></button>
+ <button id="tab-settings" onclick="show('settings')"><span class="ic">⚙️</span><span data-i18n="settings">Settings</span></button>
+</nav>
+<div id="alarmBar" onclick="stopOrderAlarm()"><span data-i18n="newOrderAlarm">🔔 NEW ORDER!</span><small id="alarmSub">Tap here to stop</small></div>
+<div class="modal" id="liveMapModal"><div class="sheet">
+ <h2 id="liveMapTitle">🧭 Customer Live Location</h2>
+ <p class="note" id="liveMapMeta" style="margin-top:0"></p>
+ <iframe id="liveMapFrame" title="Customer location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+ <p class="note" data-i18n="mapNote">The map refreshes with the order data every 10 seconds. If the customer page is closed or in the background, the browser stops live location — then the last location and its time show here.</p>
+ <div class="btnrow">
+  <a class="btn ghost" id="liveMapOpen" target="_blank" rel="noopener" href="#" data-i18n="openMaps">Open in Google Maps</a>
+  <a class="btn gold" id="liveMapDir" target="_blank" rel="noopener" href="#" data-i18n="directions">🛵 Directions</a>
+ </div>
+ <button class="btn" style="width:100%;margin-top:10px" onclick="closeLiveMap()" data-i18n="close">Close</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script>
+const FB='https://abod-prem-misthan-default-rtdb.asia-southeast1.firebasedatabase.app/pmb';
+const API_KEY='AIzaSyDRfN2fWTJHSbLXOuoGSnQuU09MYdRDdVk';
+const FIREBASE_CONFIG={apiKey:API_KEY,authDomain:'abod-prem-misthan.firebaseapp.com',databaseURL:'https://abod-prem-misthan-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'abod-prem-misthan',storageBucket:'abod-prem-misthan.firebasestorage.app',messagingSenderId:'165608824588',appId:'1:165608824588:web:73aaf7264c44f21fb17329'};
+// Firebase Console > Project settings > Cloud Messaging > Web Push certificates
+// > Generate key pair se mili PUBLIC key yahan daalo, ya Settings mein paste karo.
+const VAPID_KEY='BJ3hgU2qn5UAGdmTGBlimgswa1azgnPWZbN5U0WdfwmGf-WLpnrirCZuiyPSAwwFDlPf5TvcGfDoZtGEuZx0eH4';
+let auth=null; // {idToken,refreshToken,email,exp} — sirf sessionStorage mein, password kabhi save nahi
+function saveAuth(){try{auth?sessionStorage.setItem('pmbAuth',JSON.stringify(auth)):sessionStorage.removeItem('pmbAuth')}catch(_){}}
+function loadAuth(){try{auth=JSON.parse(sessionStorage.getItem('pmbAuth')||'null')}catch(_){auth=null}}
+async function refreshAuth(){
+ if(!auth||!auth.refreshToken)return false;
+ try{const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+API_KEY,{method:'POST',
+  headers:{'Content-Type':'application/x-www-form-urlencoded'},
+  body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(auth.refreshToken)});
+  if(!r.ok)return false;const d=await r.json();
+  auth.idToken=d.id_token;auth.refreshToken=d.refresh_token||auth.refreshToken;
+  auth.exp=Date.now()+(+d.expires_in||3600)*1000;saveAuth();return true}catch(_){return false}}
+async function ensureToken(){if(!auth)return false;
+ if(Date.now()<auth.exp-60000)return true;return refreshAuth()}
+function authUrl(p){return FB+p+(auth&&auth.idToken?'?auth='+encodeURIComponent(auth.idToken):'')}
+const IMGS={"balloon-big-black-50":"https://user83868.na.imgto.link/public/20261224/f902cb523e79d3bfb7de63a1-52-black-metallic-balloon.jpg","balloon-big-blue-50":"https://user83868.na.imgto.link/public/20261224/f32af1ef7586000044eeb7e1-47-blue-balloon-big-size.jpg","balloon-big-gold-50":"https://user83868.na.imgto.link/public/20261224/2a7b049d0f151d267986ced6-41-golden-metallic-balloon-big-size.jpg","balloon-big-green-50":"https://user83868.na.imgto.link/public/20261224/1fb6457d78bbc02ba2d922a5-51-green-balloon-big-size.jpg","balloon-big-red-50":"https://user83868.na.imgto.link/public/20261224/ed332ac738c8eb0324187024-49-red-balloon-big-size.jpg","balloon-big-white-50":"https://user83868.na.imgto.link/public/20261224/09c2fadb41b40d98eccb3c41-48-white-balloon-big-size.jpg","balloon-big-yellow-50":"https://user83868.na.imgto.link/public/20261224/adfcd3ae3bc2560700a7bf97-50-yellow-balloon-big-size.jpg","balloon-mix-25":"https://user83868.na.imgto.link/public/20261224/9d3a2ea0fd2198fd052a16a7-43-colourful-balloon.jpg","balloon-small-50":"https://user83868.na.imgto.link/public/20261224/08108723f035cf512bafd66f-42-colourful-balloon-small-size.jpg","bengali-nimki":"https://user83868.na.imgto.link/public/20261224/c479b5253b36887ee38e11ff-57-bangala-nimki-namkeen.jpg","besan-laddu":"https://user83868.na.imgto.link/public/20261224/f444f4851f3e20c81060e0cf-16-sudh-ghee-besan-ladu.jpg","besan-sev":"https://user83868.na.imgto.link/public/20261224/1f27e35544da0986af61dc91-58-besan-ka-sev-namkeen.jpg","birthday-cap":"https://user83868.na.imgto.link/public/20261224/8e3b019807e4fb09f31e889b-54-birthday-cap.jpg","black-forest-cake":"https://user83868.na.imgto.link/public/20261224/4384b837a43b5e000130216c-27-black-forest-cake.jpg","bundi-laddu":"https://user83868.na.imgto.link/public/20261224/2eaabae97a32347c9fdc026c-15-bundi-ke-ladu.jpg","butterfly-cake-3lb":"https://user83868.na.imgto.link/public/20261224/4d6d6bc5ed82ae0de9be6006-23-vanilla-butterfly-cake.jpg","button-mushroom":"https://user83868.na.imgto.link/public/20261224/8534d67197c36b56b89b031e-61-mushroom.jpg","choc-cake-1lb":"https://user83868.na.imgto.link/public/20261224/301cc86ed00ef2a3e3327559-25-chocolate-cake.jpg","choc-cake-2lb":"https://user83868.na.imgto.link/public/20261224/1153972a2ae7c3d82af51218-24-chocolate-cake.jpg","choc-pastry":"https://user83868.na.imgto.link/public/20261224/c6a4528c28b42402a49023b8-32-chocolate-pastry.jpg","choc-taj-cake":"https://user83868.na.imgto.link/public/20261224/c5bb113867e7487f1b40617e-30-chocolate-taz-cake.jpg","chola":"https://user83868.na.imgto.link/public/20261224/2c5c48e31859ea698c8d6978-79-chaat.jpg","chowmin":"https://user83868.na.imgto.link/public/20261224/038551cfb54fb496123b4fdf-75-chowmin.jpg","cream-chop":"https://user83868.na.imgto.link/public/20261224/cf9faa924505f0b0783a2c68-01-cut-cream-chop.jpg","cream-chop-coconut":"https://user83868.na.imgto.link/public/20261224/0ec8be559b38832edaee4adb-04-cream-chop.jpg","cream-gulab-jamun":"https://user83868.na.imgto.link/public/20261224/e873493df9c83e1c5b5ac913-03-cream-gulab-jamun.jpg","cream-roll":"https://user83868.na.imgto.link/public/20261224/d4a94638b75fd81f880533ab-02-cream-roll.jpg","cup-cake":"https://user83868.na.imgto.link/public/20261224/e144dbf3faef8595c45c16c9-64-cup-cake.jpg","decor-anna-prashan":"https://user83868.na.imgto.link/public/20261224/de74dc1a45c462830d73329c-40-anna-prashan-decoration-set.jpg","decor-anniversary":"https://user83868.na.imgto.link/public/20261224/952c1d10ef90a0e7cdeb47f8-36-happy-anniversary-decoration-set.jpg","decor-baby-shower":"https://user83868.na.imgto.link/public/20261224/0779167d4e7a19bd5c7a4203-39-baby-shower-decoration-set.jpg","decor-bday-colourful":"https://user83868.na.imgto.link/public/20261224/efb5f094d1f8a7d23248d48f-38-happy-birthday-colourful-decoration-set.jpg","decor-birthday-pink":"https://user83868.na.imgto.link/public/20261224/50ad8eb92b4c68f3f18afd46-37-happy-birthday-pink-decoration-set.jpg","decor-haldi":"https://user83868.na.imgto.link/public/20261224/a9c0d4e18af049fff5e2c608-33-haldi-decoration-set.jpg","decor-mehndi":"https://user83868.na.imgto.link/public/20261224/18b4030568b04c340f1a6350-35-mehndi-decoration-set.jpg","decor-welcome-baby":"https://user83868.na.imgto.link/public/20261224/f09f4273cafc650711178fd2-34-welcome-baby-decoration-set.jpg","doda-barfi":"https://user83868.na.imgto.link/public/20261224/1f628ed87e1e1366f8109784-12-doda-barfi.jpg","doll-cake":"https://user83868.na.imgto.link/public/20261224/3236fc759b701848b28db70f-22-doll-cake.jpg","double-side-tape":"https://user83868.na.imgto.link/public/20261224/bcaf480f52ebb5ed8e6ca94c-55-double-side-tape.jpg","dry-fruit-laddu":"https://user83868.na.imgto.link/public/20261224/29f7a666d2371cec708855ad-13-dry-fruits-mithai.jpg","flower-taj":"https://user83868.na.imgto.link/public/20261224/e6a37fccfa426151e350585e-53-flower-taz-tiara.jpg","french-fries":"https://user83868.na.imgto.link/public/20261224/b9cf4b4e46e4ded035f276f2-74-french-fries.jpg","fresh-paneer":"https://user83868.na.imgto.link/public/20261224/be393fb82fb7a1391b88b93f-59-paneer.jpg","gajak":"https://user83868.na.imgto.link/public/20261224/b8533ef38eba539d7b44cae7-17-gajak-sudh-ghee.jpg","golden-dosa":"https://user83868.na.imgto.link/public/20261224/39562a097091f82ce152ccdb-67-golden-dosa.jpg","gud-laddu":"https://user83868.na.imgto.link/public/20261224/417d17a25a790ee3dcbbcc59-05-gud-ke-ladu.jpg","gulab-jamun":"https://user83868.na.imgto.link/public/20261224/2f556650de9321faca434ec2-11-gulab-jamun.jpg","hara-matar":"https://user83868.na.imgto.link/public/20261224/a2f4d4a40d0a549e8759eb31-60-hara-matar.jpg","kaju-katli":"https://user83868.na.imgto.link/public/20261224/d15271c83234c6eaf545fde8-19-kaju-katli.jpg","kalakand":"https://user83868.na.imgto.link/public/20261224/b6625f4055aba6b9df1265a2-20-kala-kand.jpg","kheer-mohan":"https://user83868.na.imgto.link/public/20261224/5dd8184eea95686484568a62-21-kheer-mohan-mithai.jpg","khoya-barfi":"https://user83868.na.imgto.link/public/20261224/92f6e90f194e901a1772cf47-18-khoya-barfi.jpg","khurma":"https://user83868.na.imgto.link/public/20261224/b44680a7b399ecf7738fcd98-09-bihari-khurma.jpg","maida-nimki":"https://user83868.na.imgto.link/public/20261224/6b4c7b3e9ba97da71c27248a-56-maida-neemki-namkeen.jpg","masala-dosa":"https://user83868.na.imgto.link/public/20261224/d530b06721fd2e8e8717c6e1-68-masala-dosa.jpg","paneer-burger":"https://user83868.na.imgto.link/public/20261224/459e752da6e8dd4c3c3a1f6b-73-paneer-burger.jpg","paneer-chilli":"https://user83868.na.imgto.link/public/20261224/51e439bbac61dff42f51fda3-78-paneer-chilli.jpg","paneer-chola":"https://user83868.na.imgto.link/public/20261224/e89df1700e2d50ddd35102f7-80-paneer-chaat.jpg","paneer-chowmin":"https://user83868.na.imgto.link/public/20261224/5edf42bde93736030514bdae-76-paneer-chowmin.jpg","paneer-cutting-dosa":"https://user83868.na.imgto.link/public/20261224/2714c83b45f21d7764d28f3a-70-paneer-cutting-dosa.jpg","paneer-dosa":"https://user83868.na.imgto.link/public/20261224/7ec0b9770c25a3b6d38110c6-69-paneer-dosa.jpg","paper-dosa":"https://user83868.na.imgto.link/public/20261224/0c4ebfe89ab2272993e95ae7-65-paper-dosa-without-masala.jpg","peda":"https://user83868.na.imgto.link/public/20261224/dcfd47e68de5502eab6d631b-07-peda.jpg","popper-medium":"https://user83868.na.imgto.link/public/20261224/699f76c5bc740a4ea94f7b9d-45-party-popper-medium-size.jpg","popper-small":"https://user83868.na.imgto.link/public/20261224/27e923d123e47f14291cd94a-44-party-popper-small-size.jpg","rajbhog":"https://user83868.na.imgto.link/public/20261224/79e25fb1ba136849ea701449-10-raj-bhog.jpg","rasgulla":"https://user83868.na.imgto.link/public/20261224/106163c843bf3e9a8d69a2fd-08-rasgulla.jpg","rasmalai-cake":"https://user83868.na.imgto.link/public/20261224/b8a0ae18f2a7bec3547025c3-29-rasmalai-flavour-cake.jpg","rasmalai-pastry":"https://user83868.na.imgto.link/public/20261224/a87ba6e0c2c1de069fff9233-31-rasmalai-pastry.jpg","snow-spray":"https://user83868.na.imgto.link/public/20261224/8736920bb6a5246bac38a992-46-snow-spray.jpg","special-dosa":"https://user83868.na.imgto.link/public/20261224/1f3c98bca71afcc5738cde6f-71-special-dosa.jpg","strawberry-cake":"https://user83868.na.imgto.link/public/20261224/c11a7a58a59258e07ea6227f-28-strawberry-cake.jpg","sudh-ghee-250":"https://user83868.na.imgto.link/public/20261224/fda4c52d404f5a0256b2390f-62-sudh-cow-ghee.jpg","sudh-ghee-500":"https://user83868.na.imgto.link/public/20261224/d0bfce0a87f7b8bbf9d033ff-63-sudh-cow-ghee.jpg","sugar-free-dry-fruit":"https://user83868.na.imgto.link/public/20261224/0208492ba487875e911e5040-06-sugar-free-dry-fruits-mithai.jpg","til-papdi":"https://user83868.na.imgto.link/public/20261224/80ac694f6e9f0364755a2d16-14-till-ki-papdi.jpg","topi-dosa":"https://user83868.na.imgto.link/public/20261224/683616c816818bcca84648ec-66-topi-dosa-without-masala.jpg","vanilla-cake":"https://user83868.na.imgto.link/public/20261224/add485c1887748c5e9497ed1-26-vanilla-cake.jpg","veg-burger":"https://user83868.na.imgto.link/public/20261224/dfbd9f2d0aa7f787deec2504-72-veg-burger.jpg","veg-manchurian":"https://user83868.na.imgto.link/public/20261224/20e43bedc0693b2c695e5b12-77-manchurian.jpg","placeholder":"data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27450%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%23f3e9dc%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2752%25%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2734%27%20fill%3D%27%23742A32%27%20text-anchor%3D%27middle%27%3EPrem%20Misthan%3C/text%3E%3C/svg%3E"};
+
+const PNO_BY_ID={"cream-chop": "P-101", "cream-roll": "P-102", "cream-gulab-jamun": "P-103", "vanilla-cake": "P-104", "black-forest-cake": "P-105", "rasmalai-cake": "P-106", "masala-dosa": "P-107", "french-fries": "P-108", "paneer-dosa": "P-109", "cream-chop-coconut": "P-110", "gud-laddu": "P-111", "sugar-free-dry-fruit": "P-112", "peda": "P-113", "rasgulla": "P-114", "khurma": "P-115", "rajbhog": "P-116", "gulab-jamun": "P-117", "doda-barfi": "P-118", "dry-fruit-laddu": "P-119", "til-papdi": "P-120", "bundi-laddu": "P-121", "besan-laddu": "P-122", "gajak": "P-123", "khoya-barfi": "P-124", "kaju-katli": "P-125", "kalakand": "P-126", "kheer-mohan": "P-127", "doll-cake": "P-128", "butterfly-cake-3lb": "P-129", "choc-cake-2lb": "P-130", "choc-cake-1lb": "P-131", "choc-taj-cake": "P-132", "rasmalai-pastry": "P-133", "choc-pastry": "P-134", "decor-haldi": "P-135", "decor-welcome-baby": "P-136", "decor-mehndi": "P-137", "decor-anniversary": "P-138", "decor-birthday-pink": "P-139", "decor-bday-colourful": "P-140", "decor-baby-shower": "P-141", "decor-anna-prashan": "P-142", "balloon-big-gold-50": "P-143", "balloon-small-50": "P-144", "balloon-mix-25": "P-145", "popper-small": "P-146", "popper-medium": "P-147", "snow-spray": "P-148", "balloon-big-blue-50": "P-149", "balloon-big-white-50": "P-150", "balloon-big-red-50": "P-151", "balloon-big-yellow-50": "P-152", "balloon-big-green-50": "P-153", "balloon-big-black-50": "P-154", "flower-taj": "P-155", "birthday-cap": "P-156", "double-side-tape": "P-157", "maida-nimki": "P-158", "bengali-nimki": "P-159", "besan-sev": "P-160", "fresh-paneer": "P-161", "hara-matar": "P-162", "button-mushroom": "P-163", "sudh-ghee-250": "P-164", "sudh-ghee-500": "P-165", "paper-dosa": "P-166", "topi-dosa": "P-167", "golden-dosa": "P-168", "paneer-cutting-dosa": "P-169", "special-dosa": "P-170", "veg-burger": "P-171", "paneer-burger": "P-172", "paneer-chowmin": "P-173", "veg-manchurian": "P-174", "paneer-chilli": "P-175", "chola": "P-176", "paneer-chola": "P-177", "strawberry-cake": "P-178", "cup-cake": "P-179", "chowmin": "P-180", "chena-paich": "P-181", "chappan-bhog-mithai": "P-182", "truffle-chocolate-cake": "P-183", "rainbow-sprinkle-chocolate-cake": "P-184", "choco-chips-heart-cake": "P-185", "coconut-chocolate-heart-cake": "P-186", "pineapple-flower-cake": "P-187", "vanilla-cake-new": "P-188", "strawberry-cake-new": "P-189", "princess-butterfly-cake": "P-190", "vanilla-blue-ribbon-cake": "P-191", "birthday-cap-new": "P-192", "fry-masala-badam": "P-193", "silver-crown": "P-194", "gold-crown": "P-195", "happy-birthday-sticker": "P-196", "happy-anniversary-sash": "P-197", "birthday-girl-sash": "P-198", "jhalar-3x6": "P-199", "birthday-party-cap": "P-200", "age-candle": "P-201", "foil-fringe-curtain": "P-202", "heart-balloon-20": "P-203", "medium-sparkle": "P-204", "small-sparkle": "P-205", "normal-ribbon-6": "P-206", "round-ribbon": "P-207", "happy-anniversary-balloon-6": "P-208", "happy-birthday-balloon-packet": "P-209", "happy-birthday-banner-golden": "P-210", "entry-gift-ribbon": "P-211", "happy-anniversary-banner-black": "P-212", "golden-girl-taj": "P-213", "gond-laddu": "P-214", "milk-roll-sudh-ghee": "P-215", "silver-girl-taj": "P-216", "teddy-vanilla-cake": "P-217", "pista-badam": "P-218", "mix-dry-fruit": "P-219", "five-flower-chocolate-cake": "P-220", "green-pista-badam": "P-221", "chila-akhroat": "P-222", "chocolate-teddy-cake": "P-223", "three-floor-blueberry-vanilla-cake": "P-224", "light-glowing-flower-taj": "P-225"};
+const NEW45=[{"cat": "sweets", "descEn": "Fresh mithai from Prem Misthan.", "descHi": "प्रेम मिष्ठान की ताज़ी मिठाई।", "en": "Chena Paich", "hi": "छेना पाइच", "hidden": false, "id": "chena-paich", "imgKey": "chena_paich", "inStock": true, "pno": "P-181", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 40, "stock": 50}]}, {"cat": "sweets", "descEn": "Fresh mithai from Prem Misthan.", "descHi": "प्रेम मिष्ठान की ताज़ी मिठाई।", "en": "56 Bhog Mithai", "hi": "56 भोग मिठाई", "hidden": false, "id": "chappan-bhog-mithai", "imgKey": "chappan_bhog_mithai", "inStock": true, "pno": "P-182", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 50, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Truffle Chocolate Cake", "hi": "ट्रफल चॉकलेट केक", "hidden": false, "id": "truffle-chocolate-cake", "imgKey": "truffle_chocolate_cake", "inStock": true, "pno": "P-183", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 350, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 700, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Rainbow Sprinkle Chocolate Cake", "hi": "रेनबो स्प्रिंकल चॉकलेट केक", "hidden": false, "id": "rainbow-sprinkle-chocolate-cake", "imgKey": "rainbow_sprinkle_chocolate_cake", "inStock": true, "pno": "P-184", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 350, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 700, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Choco Chips Heart Cake", "hi": "चोको चिप्स हार्ट केक", "hidden": false, "id": "choco-chips-heart-cake", "imgKey": "choco_chips_heart_cake", "inStock": true, "pno": "P-185", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 350, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 700, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Coconut Chocolate Heart Cake", "hi": "कोकोनट चॉकलेट हार्ट केक", "hidden": false, "id": "coconut-chocolate-heart-cake", "imgKey": "coconut_chocolate_heart_cake", "inStock": true, "pno": "P-186", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 350, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 700, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Pineapple Flower Cake", "hi": "पाइनएप्पल फ्लावर केक", "hidden": false, "id": "pineapple-flower-cake", "imgKey": "pineapple_flower_cake", "inStock": true, "pno": "P-187", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 300, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 600, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Vanilla Cake (New Design)", "hi": "वनीला केक (नया डिज़ाइन)", "hidden": false, "id": "vanilla-cake-new", "imgKey": "vanilla_cake_new", "inStock": true, "pno": "P-188", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 300, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 600, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Strawberry Cake (New Design)", "hi": "स्ट्रॉबेरी केक (नया डिज़ाइन)", "hidden": false, "id": "strawberry-cake-new", "imgKey": "strawberry_cake_new", "inStock": true, "pno": "P-189", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 300, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 600, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Princess Butterfly Cake", "hi": "प्रिंसेस बटरफ्लाई केक", "hidden": false, "id": "princess-butterfly-cake", "imgKey": "princess_butterfly_cake", "inStock": true, "pno": "P-190", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 350, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 700, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Vanilla Cake Blue Ribbon", "hi": "वनीला केक ब्लू रिबन", "hidden": false, "id": "vanilla-blue-ribbon-cake", "imgKey": "vanilla_blue_ribbon_cake", "inStock": true, "pno": "P-191", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 300, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 600, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Birthday Cap (New Design)", "hi": "बर्थडे कैप (नया डिज़ाइन)", "hidden": false, "id": "birthday-cap-new", "imgKey": "birthday_cap_new", "inStock": true, "pno": "P-192", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 30, "stock": 50}]}, {"cat": "namkeen", "descEn": "Crispy tasty namkeen.", "descHi": "कुरकुरा स्वादिष्ट नमकीन।", "en": "Fry Masala Badam", "hi": "फ्राई मसाला बादाम", "hidden": false, "id": "fry-masala-badam", "imgKey": "fry_masala_badam", "inStock": true, "pno": "P-193", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 50, "stock": 50}, {"id": "v1", "label": "500 g", "price": 100, "stock": 50}, {"id": "v2", "label": "1 kg", "price": 200, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Silver Crown", "hi": "सिल्वर क्राउन", "hidden": false, "id": "silver-crown", "imgKey": "silver_crown", "inStock": true, "pno": "P-194", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 70, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Gold Crown", "hi": "गोल्ड क्राउन", "hidden": false, "id": "gold-crown", "imgKey": "gold_crown", "inStock": true, "pno": "P-195", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 70, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Happy Birthday Sticker", "hi": "हैप्पी बर्थडे स्टिकर", "hidden": false, "id": "happy-birthday-sticker", "imgKey": "happy_birthday_sticker", "inStock": true, "pno": "P-196", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 75, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Happy Anniversary Sash", "hi": "हैप्पी एनिवर्सरी सैश", "hidden": false, "id": "happy-anniversary-sash", "imgKey": "happy_anniversary_sash", "inStock": true, "pno": "P-197", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Birthday Girl Sash", "hi": "बर्थडे गर्ल सैश", "hidden": false, "id": "birthday-girl-sash", "imgKey": "birthday_girl_sash", "inStock": true, "pno": "P-198", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Jhalar (3 Feet x 6 Feet)", "hi": "झालर (3 फीट x 6 फीट)", "hidden": false, "id": "jhalar-3x6", "imgKey": "jhalar_3x6", "inStock": true, "pno": "P-199", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Birthday Party Cap", "hi": "बर्थडे पार्टी कैप", "hidden": false, "id": "birthday-party-cap", "imgKey": "birthday_party_cap", "inStock": true, "pno": "P-200", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 30, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Age Candle", "hi": "एज कैंडल", "hidden": false, "id": "age-candle", "imgKey": "age_candle", "inStock": true, "pno": "P-201", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "Age 0", "price": 20, "stock": 50}, {"id": "v1", "label": "Age 1", "price": 20, "stock": 50}, {"id": "v2", "label": "Age 2", "price": 20, "stock": 50}, {"id": "v3", "label": "Age 3", "price": 20, "stock": 50}, {"id": "v4", "label": "Age 4", "price": 20, "stock": 50}, {"id": "v5", "label": "Age 5", "price": 20, "stock": 50}, {"id": "v6", "label": "Age 6", "price": 20, "stock": 50}, {"id": "v7", "label": "Age 7", "price": 20, "stock": 50}, {"id": "v8", "label": "Age 8", "price": 20, "stock": 50}, {"id": "v9", "label": "Age 9", "price": 20, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Foil Fringe Curtain", "hi": "फॉइल फ्रिंज पर्दा", "hidden": false, "id": "foil-fringe-curtain", "imgKey": "foil_fringe_curtain", "inStock": true, "pno": "P-202", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Heart Balloon (20 Pcs Packet)", "hi": "हार्ट बैलून (20 पीस पैकेट)", "hidden": false, "id": "heart-balloon-20", "imgKey": "heart_balloon_20", "inStock": true, "pno": "P-203", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "20 Pcs Packet", "price": 30, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Medium Sparkle Candle", "hi": "मीडियम स्पार्कल कैंडल", "hidden": false, "id": "medium-sparkle", "imgKey": "medium_sparkle", "inStock": true, "pno": "P-204", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 30, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Small Sparkle Candle", "hi": "छोटी स्पार्कल कैंडल", "hidden": false, "id": "small-sparkle", "imgKey": "small_sparkle", "inStock": true, "pno": "P-205", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 20, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Normal Ribbon (6 Pcs Packet)", "hi": "नॉर्मल रिबन (6 पीस पैकेट)", "hidden": false, "id": "normal-ribbon-6", "imgKey": "normal_ribbon_6", "inStock": true, "pno": "P-206", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "6 Pcs Packet", "price": 20, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Round Ribbon", "hi": "राउंड रिबन", "hidden": false, "id": "round-ribbon", "imgKey": "round_ribbon", "inStock": true, "pno": "P-207", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 10, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Happy Anniversary Metallic Balloon (6 Pcs Packet)", "hi": "हैप्पी एनिवर्सरी मेटैलिक बैलून (6 पीस पैकेट)", "hidden": false, "id": "happy-anniversary-balloon-6", "imgKey": "happy_anniversary_balloon_6", "inStock": true, "pno": "P-208", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "6 Pcs Packet", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Happy Birthday Balloon Packet", "hi": "हैप्पी बर्थडे बैलून पैकेट", "hidden": false, "id": "happy-birthday-balloon-packet", "imgKey": "happy_birthday_balloon_packet", "inStock": true, "pno": "P-209", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Packet", "price": 100, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Happy Birthday Banner (Golden)", "hi": "हैप्पी बर्थडे बैनर (गोल्डन)", "hidden": false, "id": "happy-birthday-banner-golden", "imgKey": "happy_birthday_banner_golden", "inStock": true, "pno": "P-210", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Entry & Gift Ribbon", "hi": "एंट्री और गिफ्ट रिबन", "hidden": false, "id": "entry-gift-ribbon", "imgKey": "entry_gift_ribbon", "inStock": true, "pno": "P-211", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 25, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Happy Anniversary Banner (Black)", "hi": "हैप्पी एनिवर्सरी बैनर (ब्लैक)", "hidden": false, "id": "happy-anniversary-banner-black", "imgKey": "happy_anniversary_banner_black", "inStock": true, "pno": "P-212", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Golden Girl Taj", "hi": "गोल्डन गर्ल ताज", "hidden": false, "id": "golden-girl-taj", "imgKey": "golden_girl_taj", "inStock": true, "pno": "P-213", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 40, "stock": 50}]}, {"cat": "sweets", "descEn": "Fresh mithai from Prem Misthan.", "descHi": "प्रेम मिष्ठान की ताज़ी मिठाई।", "en": "Gond Ka Laddu", "hi": "गोंद का लड्डू", "hidden": false, "id": "gond-laddu", "imgKey": "gond_laddu", "inStock": true, "pno": "P-214", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 125, "stock": 50}, {"id": "v1", "label": "500 g", "price": 250, "stock": 50}, {"id": "v2", "label": "1 kg", "price": 500, "stock": 50}]}, {"cat": "sweets", "descEn": "Fresh mithai from Prem Misthan.", "descHi": "प्रेम मिष्ठान की ताज़ी मिठाई।", "en": "Milk Roll (Sudh Ghee)", "hi": "मिल्क रोल (शुद्ध घी)", "hidden": false, "id": "milk-roll-sudh-ghee", "imgKey": "milk_roll_sudh_ghee", "inStock": true, "pno": "P-215", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 150, "stock": 50}, {"id": "v1", "label": "500 g", "price": 300, "stock": 50}, {"id": "v2", "label": "1 kg", "price": 600, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Silver Girl Taj", "hi": "सिल्वर गर्ल ताज", "hidden": false, "id": "silver-girl-taj", "imgKey": "silver_girl_taj", "inStock": true, "pno": "P-216", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 40, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Teddy Vanilla Cake", "hi": "टेडी वनीला केक", "hidden": false, "id": "teddy-vanilla-cake", "imgKey": "teddy_vanilla_cake", "inStock": true, "pno": "P-217", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 320, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 640, "stock": 50}]}, {"cat": "dairy", "descEn": "Premium quality dry fruit / kirana item.", "descHi": "प्रीमियम क्वालिटी ड्राई फ्रूट / किराना आइटम।", "en": "Pista Badam", "hi": "पिस्ता बादाम", "hidden": false, "id": "pista-badam", "imgKey": "pista_badam", "inStock": true, "pno": "P-218", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 275, "stock": 50}, {"id": "v1", "label": "500 g", "price": 550, "stock": 50}, {"id": "v2", "label": "750 g", "price": 825, "stock": 50}]}, {"cat": "dairy", "descEn": "Premium quality dry fruit / kirana item.", "descHi": "प्रीमियम क्वालिटी ड्राई फ्रूट / किराना आइटम।", "en": "Mix Dry Fruit", "hi": "मिक्स ड्राई फ्रूट", "hidden": false, "id": "mix-dry-fruit", "imgKey": "mix_dry_fruit", "inStock": true, "pno": "P-219", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 300, "stock": 50}, {"id": "v1", "label": "500 g", "price": 600, "stock": 50}, {"id": "v2", "label": "750 g", "price": 900, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "5 Flower Chocolate Cake", "hi": "5 फ्लावर चॉकलेट केक", "hidden": false, "id": "five-flower-chocolate-cake", "imgKey": "five_flower_chocolate_cake", "inStock": true, "pno": "P-220", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 300, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 600, "stock": 50}]}, {"cat": "dairy", "descEn": "Premium quality dry fruit / kirana item.", "descHi": "प्रीमियम क्वालिटी ड्राई फ्रूट / किराना आइटम।", "en": "Green Pista Badam", "hi": "ग्रीन पिस्ता बादाम", "hidden": false, "id": "green-pista-badam", "imgKey": "green_pista_badam", "inStock": true, "pno": "P-221", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 400, "stock": 50}, {"id": "v1", "label": "500 g", "price": 800, "stock": 50}, {"id": "v2", "label": "750 g", "price": 1200, "stock": 50}]}, {"cat": "dairy", "descEn": "Premium quality dry fruit / kirana item.", "descHi": "प्रीमियम क्वालिटी ड्राई फ्रूट / किराना आइटम।", "en": "Chila Hua Akhroat", "hi": "छिला हुआ अखरोट", "hidden": false, "id": "chila-akhroat", "imgKey": "chila_akhroat", "inStock": true, "pno": "P-222", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "250 g", "price": 350, "stock": 50}, {"id": "v1", "label": "500 g", "price": 700, "stock": 50}, {"id": "v2", "label": "750 g", "price": 1050, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "Chocolate Teddy Cake", "hi": "चॉकलेट टेडी केक", "hidden": false, "id": "chocolate-teddy-cake", "imgKey": "chocolate_teddy_cake", "inStock": true, "pno": "P-223", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Pound", "price": 300, "stock": 50}, {"id": "v1", "label": "2 Pound", "price": 600, "stock": 50}]}, {"cat": "cake", "descEn": "Freshly baked celebration cake. Name/message on cake available.", "descHi": "ताज़ा बना सेलिब्रेशन केक। केक पर नाम/मैसेज उपलब्ध।", "en": "3 Floor Cake (Blueberry & Vanilla)", "hi": "3 फ्लोर केक (ब्लूबेरी और वनीला)", "hidden": false, "id": "three-floor-blueberry-vanilla-cake", "imgKey": "three_floor_blueberry_vanilla_cake", "inStock": true, "pno": "P-224", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "3 Floor Cake", "price": 1200, "stock": 50}]}, {"cat": "decoration", "descEn": "Party decoration item.", "descHi": "पार्टी डेकोरेशन आइटम।", "en": "Light Glowing Flower Taj", "hi": "लाइट ग्लोइंग फ्लावर ताज", "hidden": false, "id": "light-glowing-flower-taj", "imgKey": "light_glowing_flower_taj", "inStock": true, "pno": "P-225", "rating": 4.8, "reviews": 10, "variants": [{"id": "v0", "label": "1 Piece", "price": 60, "stock": 50}]}];
+function pnoOf(x){return (x&&(x.pno||PNO_BY_ID[x.id]))||''}
+let settings={},products=[],orders={},cat='all',orderFilter='all',editIdx=-1,editImgData=null,unlocked=false;
+let soundOn=true,knownOrderKeys=null;
+const CATS=[['all'],['sweets'],['namkeen'],['cake'],['restaurant'],['decoration'],['dairy']];
+const CATNAME={};
+const STATUS=[['new'],['confirmed'],['preparing'],['out'],['delivered'],['cancelled'],['refunded']];
+const esc=s=>String(s??'').replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+const rs=n=>'₹'+(Math.round((+n||0)*100)/100).toLocaleString('en-IN');
+// advancePaid boolean hai (true/false), rakam nahi — rakam o.advance me hai.
+const advanceAmount=o=>{const a=Number(o&&o.advance);if(Number.isFinite(a)&&a>0)return a;const p=o&&o.advancePaid;if(typeof p==='number'&&p>0)return p;return p===true?50:0};
+// Payment display: full = Paid Online poora amount, balance 0. COD/advance = 50 advance paid, baaki balance.
+const paymentInfo=o=>{const total=Number(o&&o.total)||0;const paidRaw=Number(o&&o.paidAmount);let paid=(Number.isFinite(paidRaw)&&paidRaw>0)?paidRaw:advanceAmount(o);const isFull=!!o&&(o.paymentType==='full'||/full payment/i.test(String(o.paymentMode||'')));if(isFull&&!(paid>0))paid=total;const balance=Math.max(0,total-paid);return{isFull,total,paid,balance}};
+const I18N={
+en:{loginSub:'<b>Admin Login</b> — only for the shop owner.<br>Enter your email and password.',adminEmail:'Admin Email',emailPh:'you@email.com',password:'Password',loginBtn:'Login',loginNote:'Your password is checked securely and is never saved on this page. Do not share this Admin page link with any customer.',tagline:'Admin Panel • Orders • Products • Settings',orders:'Orders',products:'Products',settings:'Settings',orderSearchPh:'Search order, name or phone...',prodSearchPh:'Search item or number (P-225)...',addItem:'➕ Add New Item',shopName:'Shop name',waNumber:'WhatsApp number (order alerts)',address:'Address',freeDelMin:'Free delivery minimum order (₹)',smallFee:'Delivery charge below minimum order (₹)',timing:'Timings',saveSettings:'Save Settings',settingsNote:'These settings are connected to the customer website — changes here update the customer site too. Delivery is <b>FREE</b> above the minimum order, and the charge above applies below it.',adminAccount:'🔐 Admin Account',loginLabel:'Login:',passChangeNote:'To change the password, go to Firebase Console > Authentication > Users.',deletePin:'Delete Old adminPin from Database',deletePinNote:'Do this once after secure login is working, before pasting the rules — settings are visible to customers, so the old PIN must not stay there.',promoTitleH:'📣 Send Notification to Everyone (Promo)',promoIntro:'Choose a ready message or write your own, then tap the button — <b>all customers with notifications ON</b> will get it in about 1 minute.',promoPresetLbl:'Choose a ready message',titleLbl:'Title',messageLbl:'Message',photoLbl:'Photo (image link) — leave empty to send without a photo',photoPh:'https://… photo link (ready messages add a photo automatically)',photoNote:'📷 The photo shows big with the notification (sure on Android; on iPhone sometimes only the title and message show).',promoSend:'📣 Send notification to everyone',promoWarn:'⚠️ Do not send every day — too many notifications and customers will turn them off. Send 1–2 times a week, only for special offers or festivals. This never goes automatically, only when you tap the button.',alarmH:'🔔 Order Alarm + Notifications',alarmIntro:'When a new order comes, a <b>loud bell rings for 20 seconds</b> and a <b>notification</b> arrives on the phone.',soundTest:'🔊 Test sound',alarmTestBtn:'🔊 Test Alarm',alarmUnlockToast:'Sound is ready ✓ Keep admin open and phone silent OFF — new order will ring loudly for 20 seconds',notifTest:'📲 Test notification',logout:'🔒 Lock (Logout)',changePhoto:'Change photo (optional)',nameEn:'Name (English) *',nameHi:'Name (हिन्दी)',category:'Category',catSweets:'Sweets',catRestaurant:'Restaurant',catDairy:'Grocery',descEn:'Description (English)',descHi:'Description (हिन्दी)',sizePrice:'Size / Price (₹) / Stock (optional)',addSize:'➕ Add size',mithaiPreset:'Sweets preset 250g/500g/1kg',inStockLbl:'In stock',hiddenLbl:'Hide from customers (hidden)',save:'Save',cancel:'Cancel',delete:'🗑 Delete',newOrderAlarm:'🔔 NEW ORDER!',mapNote:'The map refreshes with the order data every 10 seconds. If the customer page is closed or in the background, the browser stops live location — then the last location and its time show here.',openMaps:'Open in Google Maps',directions:'🛵 Directions',close:'Close',soundOn:'🔔 Sound ON',soundOff:'🔕 Sound OFF',notifOnBtn:'📲 Turn ON notifications',notifOnDone:'📲 Notifications ON ✓',notifBlocked:'📲 Notifications blocked (turn ON in Settings)',notifUnsupported:'📲 Notifications not available on this phone/browser',tapToStop:'{n} new order(s) — tap here to stop',alarmTestToast:'Alarm test — tap the red bar at the top to stop',newOrderTitle:'🔔 New Order! Prem Misthan',newOrdersBody:'{n} new orders have come — open admin',oneOrderBody:"{name}'s order has come{total} — open admin",customer:'Customer',pushLoginFirst:'Please log in first.',pushNoKey:'Notifications could not turn ON — please try again.',pushPasteKey:'Notifications could not turn ON — please try again.',pushNoSupport:'Open admin from the Home Screen app to get notifications.',pushNoToken:'Notifications could not turn ON — please try again.',pushOnOk:'Notifications ON ✓',pushFail:'Notifications could not turn ON — please try again.',notifNoBrowser:'Notifications do not work here — open admin from the Home Screen app',notifOnToast:'Notifications turned ON ✓',notifDeniedToast:'Notifications were blocked — turn them ON for this app/site in phone Settings',notifNoPerm:'Permission not given — tap the button again',notifPermFail:'Notification permission not received — try again',testNotifSent:'Test notification sent ✓',networkRetry:'Network error — check internet and try again',promoCountOn:'Right now {n} customers have notifications ON.',promoCountNone:'No customer has notifications ON yet — first ask customers to tap "Turn ON notifications" on the website.',promoCountFail:'Customer count not received (check internet).',photoLinkBad:'Photo link is not correct — it must start with https://, or leave it empty',promoTitleBody:'Write both title and message',promoRecentWarn:'\n\n⚠️ The last promo was sent {n} minute(s) ago — sending again so soon may annoy customers.',promoConfirm:'Send this notification to all customers?\n\n{title}\n{body}\n{photo}{warn}',promoWithPhoto:'📷 Will go with photo',promoNoPhoto:'Will go without photo',promoSending:'Sending…',promoSent:'📣 Promo sent ✓',promoSentNote:'✓ Sent — all customers with notifications ON will get it in about 1 minute.',promoFail:'Promo did not go — check internet/login and try again',promoFailNote:'✖ Did not go. Try again.',
+authEmailNotFound:'This email is not in Firebase. First create the admin user in Firebase Console.',authWrongPass:'Wrong password. Try again.',authInvalid:'Email or password is wrong. Check again.',authDisabled:'This account is disabled. Check in Firebase Console.',authTooMany:'Too many wrong attempts — try again after some time.',loginBoth:'Enter both email and password.',loggingIn:'Logging in…',loginFail:'Login failed ({e}). Check that Email/Password is ON in Firebase and the user is created.',sessionExpired:'Session ended — log in again.',loggedOut:'Logged out. Log in again.',deletePinConfirm:'Delete the old adminPin from the database? It is not needed after secure login.',deletePinDone:'adminPin deleted ✓ Now you can paste the rules',deleteFail:'Delete failed — try again',
+storeOpenManual:'● Store is OPEN (manual) — customers can order',storePaused:'● Store is PAUSED — customers will see "Shop is closed"',storeAutoOpen:'● Auto mode: store is OPEN now (10 AM – 8 PM)',storeAutoClosed:'● Auto mode: store is CLOSED now (opens at 10 AM)',storeToast:'Store: {m} ✓',
+waConfirmed:'Namaste {name} ji! Your order {oid} from {shop} is confirmed. We are preparing it soon 🙏',waPreparing:'Namaste {name} ji! Your order {oid} ({shop}) is now being prepared 👨‍🍳',waOut:'Namaste {name} ji! Your order {oid} is out for delivery 🛵 Please be ready!',waDelivered:'Thank you {name} ji! Your order {oid} has been delivered. Thanks for ordering from {shop} 🙏',waCancelled:'Namaste {name} ji, your order {oid} has been cancelled. Reply here if you have any question.',waRefunded:'Namaste {name} ji, the advance refund for your order {oid} has been sent. It may take 5–7 working days to reach your bank.',waDefault:'Namaste {name} ji, about your order {oid} from {shop}…',
+locNoTime:'location time not available',locJustNow:'just now',locSecAgo:'{n} sec ago',locMinAgo:'{n} min ago',locLast:'last location {age}',locBg:' (page may be closed/in background)',locNotFound:'Location for this order has not been received yet.',phoneLbl:'Phone: ',popupBlocked:'Popup blocked — please allow it',bill:'Bill',advancePaid:'Advance paid',balanceDue:'Balance to pay',totalLbl:'Total',thankYou:'Thank you! 🙏',
+newOrderToast:'🔔 {n} new order(s) came!',ordersCount:'{n} orders',newCount:' • {n} new',todayOrders:"Today's Orders",todaySales:"Today's Sales",pending:'Pending',avgRating:'Average Rating',all:'All',homeDelivery:'🚚 Home Delivery (COD)',storePickup:'🏪 Store Pickup',locMapLink:'Customer {live}location — view map',changeStatus:'Change status',call:'📞 Call',billBtn:'🖨 Bill',liveMap:'🧭 Live Map',locationMap:'🧭 Location Map',noOrdersFilter:'🧾<br><br>No order found in this filter.',statusUpdated:'Status updated ✓',statusSame:'Status is already this',advance:'Advance',paidOnlineFull:'✅ Paid Online (Full Payment)',advancePaidLbl:'Advance Paid',codLbl:'💵 COD',homeDeliveryPlain:'🚚 Home Delivery',discount:'Discount',delivery:'Delivery',free:'FREE',cakeLbl:'🎂 Cake:',timeline:'Order Timeline',yourRating:'Customer rating',
+itemsCount:'{n} items',newBadge:'New',hiddenBadge:'Hidden',inStock:'In stock',outOfStock:'Out of Stock',edit:'✏️ Edit',noItem:'No item found.',ratingsWord:'ratings',newItemTag:'✨ New',localConfirm:'This new product is not in the database yet. Changing stock will add it to the database, then it can be controlled from admin. Continue?',addedToDb:'Product added to database ✓',stockOnToast:'Marked in stock ✓',stockOffToast:'Marked out of stock ✓',sizePh:'Size (250 g)',pricePh:'₹ Price',stockPh:'Stock',mithaiPrompt:'What is the price of 1 kg? (₹)',editItem:'✏️ Edit Item',newItem:'➕ New Item',enterName:'Enter the item name',enterSizePrice:'Enter at least one size and price',saving:'Saving…',savedToast:'Saved ✓ Customers will see it immediately',localDeleteToast:'This new product is not in the database — to hide it, tick Hidden in Edit and Save',deleteConfirm:'Delete "{name}" forever?',deletedToast:'Deleted ✓',settingsSaved:'Settings saved ✓',waInvalid:'Enter a correct 10-digit WhatsApp number',shopNameEmpty:'Enter the shop name',productsLoadFail:'Products could not load — check internet',ordersLoadFail:'Orders could not load — check internet',lastSync:'Last updated: {time}',syncFail:'Could not update — check internet',
+st_new:'🆕 New',st_confirmed:'✅ Confirmed',st_preparing:'👨‍🍳 Preparing',st_out:'🛵 Out for Delivery',st_delivered:'✔ Delivered',st_cancelled:'✖ Cancelled',st_refunded:'↩ Refunded',cat_all:'All',cat_sweets:'Sweets',cat_namkeen:'Namkeen',cat_cake:'Cake',cat_restaurant:'Restaurant',cat_decoration:'Decoration',cat_dairy:'Grocery',storeAuto:'🕙 Auto (10–8)',storeOpen:'🟢 OPEN',storePaused:'⏸ PAUSED',catNamkeen:'Namkeen',catCake:'Cake',catDecoration:'Decoration'},
+hi:{loginSub:'<b>एडमिन लॉगिन</b> — सिर्फ़ दुकान के मालिक के लिए।<br>अपना ईमेल और पासवर्ड डालें।',adminEmail:'एडमिन ईमेल',emailPh:'aapka@email.com',password:'पासवर्ड',loginBtn:'लॉगिन करें',loginNote:'आपका पासवर्ड सुरक्षित तरीके से जाँचा जाता है और इस पेज पर कभी सेव नहीं होता। यह एडमिन पेज का लिंक किसी ग्राहक को न दें।',tagline:'एडमिन पैनल • ऑर्डर • प्रोडक्ट • सेटिंग',orders:'ऑर्डर',products:'प्रोडक्ट',settings:'सेटिंग',orderSearchPh:'ऑर्डर, नाम या फ़ोन खोजें...',prodSearchPh:'आइटम या नंबर खोजें (P-225)...',addItem:'➕ नया आइटम जोड़ें',shopName:'दुकान का नाम',waNumber:'WhatsApp नंबर (ऑर्डर अलर्ट)',address:'पता',freeDelMin:'फ़्री डिलीवरी का न्यूनतम ऑर्डर (₹)',smallFee:'न्यूनतम से कम ऑर्डर पर डिलीवरी चार्ज (₹)',timing:'समय',saveSettings:'सेटिंग सेव करें',settingsNote:'ये सेटिंग ग्राहक वेबसाइट से जुड़ी हैं — यहाँ बदलने पर ग्राहक साइट पर भी अपडेट होगा। न्यूनतम ऑर्डर से ऊपर डिलीवरी <b>फ़्री</b> रहेगी, और उससे कम पर ऊपर वाला डिलीवरी चार्ज लगेगा।',adminAccount:'🔐 एडमिन अकाउंट',loginLabel:'लॉगिन:',passChangeNote:'पासवर्ड बदलना हो तो Firebase Console > Authentication > Users में जाकर बदलें।',deletePin:'पुराना adminPin डेटाबेस से हटाएँ',deletePinNote:'सुरक्षित लॉगिन चलने के बाद, नियम चिपकाने से पहले यह एक बार कर दें — सेटिंग ग्राहक को दिखती है, इसलिए पुराना PIN वहाँ नहीं रहना चाहिए।',promoTitleH:'📣 सबको नोटिफिकेशन भेजें (प्रोमो)',promoIntro:'तैयार मैसेज चुनें या अपना लिखें, फिर बटन दबाएँ — <b>जिन ग्राहकों के नोटिफिकेशन चालू हैं उन सबको</b> लगभग 1 मिनट में नोटिफिकेशन जाएगा।',promoPresetLbl:'तैयार मैसेज चुनें',titleLbl:'शीर्षक',messageLbl:'मैसेज',photoLbl:'फ़ोटो (इमेज लिंक) — खाली छोड़ा तो बिना फ़ोटो जाएगा',photoPh:'https://… फ़ोटो का लिंक (तैयार मैसेज में फ़ोटो खुद आ जाती है)',photoNote:'📷 फ़ोटो नोटिफिकेशन के साथ बड़ी दिखेगी (Android पर पक्का; iPhone पर कभी सिर्फ़ नाम-मैसेज दिखता है)।',promoSend:'📣 सबको नोटिफिकेशन भेजें',promoWarn:'⚠️ रोज़-रोज़ न भेजें — ज़्यादा नोटिफिकेशन से ग्राहक बंद कर देगा। हफ़्ते में 1–2 बार, ख़ास ऑफ़र या त्योहार पर ही भेजें। यह खुद से नहीं जाता, सिर्फ़ आपके बटन दबाने पर जाता है।',alarmH:'🔔 ऑर्डर अलार्म + नोटिफिकेशन',alarmIntro:'नया ऑर्डर आने पर <b>20 सेकंड तक तेज़ घंटी</b> बजेगी और फ़ोन पर <b>नोटिफिकेशन</b> आएगा।',soundTest:'🔊 आवाज़ जाँचें',alarmTestBtn:'🔊 अलार्म जाँचें',alarmUnlockToast:'आवाज़ तैयार है ✓ एडमिन खुला रखें और फ़ोन साइलेंट बंद रखें — नया ऑर्डर आने पर 20 सेकंड तेज़ बजेगा',notifTest:'📲 नोटिफिकेशन जाँचें',logout:'🔒 लॉक करें (लॉगआउट)',changePhoto:'फ़ोटो बदलें (वैकल्पिक)',nameEn:'नाम (English) *',nameHi:'नाम (हिन्दी)',category:'श्रेणी',catSweets:'मिठाई',catRestaurant:'रेस्टोरेंट',catDairy:'किराना',descEn:'विवरण (English)',descHi:'विवरण (हिन्दी)',sizePrice:'साइज़ / दाम (₹) / स्टॉक (वैकल्पिक)',addSize:'➕ साइज़ जोड़ें',mithaiPreset:'मिठाई प्रीसेट 250g/500g/1kg',inStockLbl:'स्टॉक में है',hiddenLbl:'ग्राहक से छिपाएँ (छिपा हुआ)',save:'सेव करें',cancel:'रद्द करें',delete:'🗑 हटाएँ',newOrderAlarm:'🔔 नया ऑर्डर आया!',mapNote:'मैप हर 10 सेकंड में ऑर्डर डेटा के साथ अपडेट होता है। ग्राहक का पेज बंद/बैकग्राउंड हो जाए तो ब्राउज़र लाइव लोकेशन रोक देता है — तब यहाँ आख़िरी लोकेशन और उसका समय दिखेगा।',openMaps:'Google Maps में खोलें',directions:'🛵 रास्ता',close:'बंद करें',soundOn:'🔔 आवाज़ चालू',soundOff:'🔕 आवाज़ बंद',notifOnBtn:'📲 नोटिफिकेशन चालू करें',notifOnDone:'📲 नोटिफिकेशन चालू ✓',notifBlocked:'📲 नोटिफिकेशन बंद है (सेटिंग से चालू करें)',notifUnsupported:'📲 इस फ़ोन/ब्राउज़र में नोटिफिकेशन नहीं मिलता',tapToStop:'{n} नया ऑर्डर — बंद करने के लिए यहाँ टैप करें',alarmTestToast:'अलार्म जाँच — ऊपर लाल पट्टी पर टैप करके बंद करें',newOrderTitle:'🔔 नया ऑर्डर! प्रेम मिष्ठान',newOrdersBody:'{n} नए ऑर्डर आए हैं — एडमिन खोलें',oneOrderBody:'{name} का ऑर्डर आया है{total} — एडमिन खोलें',customer:'ग्राहक',pushLoginFirst:'पहले लॉगिन करें।',pushNoKey:'नोटिफिकेशन चालू नहीं हुआ — फिर कोशिश करें।',pushPasteKey:'नोटिफिकेशन चालू नहीं हुआ — फिर कोशिश करें।',pushNoSupport:'नोटिफिकेशन के लिए एडमिन होम स्क्रीन ऐप से खोलें।',pushNoToken:'नोटिफिकेशन चालू नहीं हुआ — फिर कोशिश करें।',pushOnOk:'नोटिफिकेशन चालू ✓',pushFail:'नोटिफिकेशन चालू नहीं हुआ — फिर कोशिश करें।',notifNoBrowser:'यहाँ नोटिफिकेशन नहीं मिलता — एडमिन होम स्क्रीन ऐप से खोलें',notifOnToast:'नोटिफिकेशन चालू हो गया ✓',notifDeniedToast:'नोटिफिकेशन बंद कर दिया गया है — फ़ोन सेटिंग में इस ऐप/साइट के लिए चालू करें',notifNoPerm:'अनुमति नहीं मिली — फिर से बटन दबाएँ',notifPermFail:'नोटिफिकेशन अनुमति नहीं मिली — फिर कोशिश करें',testNotifSent:'जाँच नोटिफिकेशन भेजा ✓',networkRetry:'नेटवर्क समस्या — इंटरनेट जाँचकर फिर कोशिश करें',promoCountOn:'अभी {n} ग्राहकों के नोटिफिकेशन चालू हैं।',promoCountNone:'अभी किसी ग्राहक के नोटिफिकेशन चालू नहीं हैं — पहले ग्राहक से वेबसाइट पर "नोटिफिकेशन चालू करें" दबवाएँ।',promoCountFail:'ग्राहक संख्या नहीं मिली (इंटरनेट जाँचें)।',photoLinkBad:'फ़ोटो का लिंक सही नहीं है — https:// से शुरू होना चाहिए, या खाली छोड़ दें',promoTitleBody:'शीर्षक और मैसेज दोनों लिखें',promoRecentWarn:'\n\n⚠️ पिछला प्रोमो {n} मिनट पहले भेजा था — इतनी जल्दी दोबारा भेजने से ग्राहक परेशान हो सकता है।',promoConfirm:'सब ग्राहकों को यह नोटिफिकेशन भेजूँ?\n\n{title}\n{body}\n{photo}{warn}',promoWithPhoto:'📷 फ़ोटो के साथ जाएगा',promoNoPhoto:'बिना फ़ोटो जाएगा',promoSending:'भेज रहे हैं…',promoSent:'📣 प्रोमो भेज दिया ✓',promoSentNote:'✓ भेज दिया — नोटिफिकेशन चालू वाले सब ग्राहकों को लगभग 1 मिनट में मिल जाएगा।',promoFail:'प्रोमो नहीं गया — इंटरनेट/लॉगिन जाँचकर फिर कोशिश करें',promoFailNote:'✖ नहीं गया। फिर कोशिश करें।',
+authEmailNotFound:'यह ईमेल Firebase में नहीं है। पहले Firebase Console में एडमिन यूज़र बनाएँ।',authWrongPass:'गलत पासवर्ड। फिर कोशिश करें।',authInvalid:'ईमेल या पासवर्ड गलत है। फिर जाँचें।',authDisabled:'यह अकाउंट बंद है। Firebase Console में जाँचें।',authTooMany:'बहुत बार गलत कोशिश हुई — कुछ देर बाद कोशिश करें।',loginBoth:'ईमेल और पासवर्ड दोनों डालें।',loggingIn:'लॉगिन हो रहा है…',loginFail:'लॉगिन नहीं हुआ ({e})। जाँचें कि Firebase में Email/Password चालू है और यूज़र बना है।',sessionExpired:'सेशन खत्म हो गया — फिर लॉगिन करें।',loggedOut:'लॉगआउट हो गया। फिर लॉगिन करें।',deletePinConfirm:'डेटाबेस से पुराना adminPin हटाएँ? सुरक्षित लॉगिन के बाद इसकी ज़रूरत नहीं है।',deletePinDone:'adminPin हट गया ✓ अब नियम चिपका सकते हैं',deleteFail:'हटाना नहीं हुआ — फिर कोशिश करें',
+storeOpenManual:'● दुकान खुली है (मैनुअल) — ग्राहक ऑर्डर कर सकता है',storePaused:'● दुकान रुकी हुई है — ग्राहक को "दुकान बंद है" दिखेगा',storeAutoOpen:'● ऑटो मोड: अभी दुकान खुली है (सुबह 10 – रात 8)',storeAutoClosed:'● ऑटो मोड: अभी दुकान बंद है (सुबह 10 बजे खुलेगी)',storeToast:'दुकान: {m} ✓',
+waConfirmed:'नमस्ते {name} जी! {shop} से आपका ऑर्डर {oid} कन्फर्म हो गया है। जल्द तैयार कर रहे हैं 🙏',waPreparing:'नमस्ते {name} जी! आपका ऑर्डर {oid} ({shop}) अब तैयार हो रहा है 👨‍🍳',waOut:'नमस्ते {name} जी! आपका ऑर्डर {oid} डिलीवरी के लिए निकल चुका है 🛵 तैयार रहें!',waDelivered:'धन्यवाद {name} जी! आपका ऑर्डर {oid} पहुँच गया है। {shop} से ऑर्डर करने के लिए शुक्रिया 🙏',waCancelled:'नमस्ते {name} जी, आपका ऑर्डर {oid} रद्द कर दिया गया है। कोई सवाल हो तो यहाँ जवाब दें।',waRefunded:'नमस्ते {name} जी, आपके ऑर्डर {oid} का एडवांस रिफंड भेज दिया गया है। बैंक में आने में 5–7 कार्यदिवस लग सकते हैं।',waDefault:'नमस्ते {name} जी, {shop} से आपके ऑर्डर {oid} के बारे में…',
+locNoTime:'लोकेशन का समय नहीं है',locJustNow:'अभी-अभी',locSecAgo:'{n} सेकंड पहले',locMinAgo:'{n} मिनट पहले',locLast:'आख़िरी लोकेशन {age}',locBg:' (पेज बंद/बैकग्राउंड हो सकता है)',locNotFound:'इस ऑर्डर की लोकेशन अभी नहीं मिली है।',phoneLbl:'फ़ोन: ',popupBlocked:'पॉपअप बंद हो गया — अनुमति दें',bill:'बिल',advancePaid:'एडवांस मिला',balanceDue:'बाकी रकम',totalLbl:'कुल',thankYou:'धन्यवाद! 🙏',
+newOrderToast:'🔔 {n} नया ऑर्डर आया!',ordersCount:'{n} ऑर्डर',newCount:' • {n} नए',todayOrders:'आज के ऑर्डर',todaySales:'आज की बिक्री',pending:'बाकी',avgRating:'औसत रेटिंग',all:'सभी',homeDelivery:'🚚 होम डिलीवरी (COD)',storePickup:'🏪 दुकान से लें',locMapLink:'ग्राहक {live}लोकेशन — मैप देखें',changeStatus:'स्थिति बदलें',call:'📞 कॉल',billBtn:'🖨 बिल',liveMap:'🧭 लाइव मैप',locationMap:'🧭 लोकेशन मैप',noOrdersFilter:'🧾<br><br>इस फ़िल्टर में कोई ऑर्डर नहीं मिला।',statusUpdated:'स्थिति अपडेट हो गई ✓',statusSame:'स्थिति पहले से यही है',advance:'एडवांस',paidOnlineFull:'✅ ऑनलाइन पूरा पेमेंट हो गया',advancePaidLbl:'एडवांस मिल गया',codLbl:'💵 COD',homeDeliveryPlain:'🚚 होम डिलीवरी',discount:'छूट',delivery:'डिलीवरी',free:'फ़्री',cakeLbl:'🎂 केक:',timeline:'ऑर्डर टाइमलाइन',yourRating:'ग्राहक रेटिंग',
+itemsCount:'{n} आइटम',newBadge:'नया',hiddenBadge:'छिपा हुआ',inStock:'स्टॉक में है',outOfStock:'स्टॉक खत्म',edit:'✏️ बदलें',noItem:'कोई आइटम नहीं मिला।',ratingsWord:'रेटिंग',newItemTag:'✨ नया',localConfirm:'यह नया प्रोडक्ट अभी डेटाबेस में नहीं है। स्टॉक बदलने पर यह डेटाबेस में जुड़ जाएगा, फिर एडमिन से नियंत्रित होगा। जारी रखें?',addedToDb:'प्रोडक्ट डेटाबेस में जुड़ गया ✓',stockOnToast:'स्टॉक में कर दिया ✓',stockOffToast:'स्टॉक खत्म कर दिया ✓',sizePh:'साइज़ (250 g)',pricePh:'₹ दाम',stockPh:'स्टॉक',mithaiPrompt:'1 kg का दाम कितना है? (₹)',editItem:'✏️ आइटम बदलें',newItem:'➕ नया आइटम',enterName:'आइटम का नाम लिखें',enterSizePrice:'कम से कम एक साइज़ और दाम डालें',saving:'सेव हो रहा है…',savedToast:'सेव हो गया ✓ ग्राहक को तुरंत दिखेगा',localDeleteToast:'यह नया प्रोडक्ट डेटाबेस में नहीं है — छिपाना हो तो बदलें में "छिपाएँ" टिक करके सेव करें',deleteConfirm:'"{name}" हमेशा के लिए हटाएँ?',deletedToast:'हट गया ✓',settingsSaved:'सेटिंग सेव हो गई ✓',waInvalid:'सही 10 अंकों का WhatsApp नंबर डालें',shopNameEmpty:'दुकान का नाम लिखें',productsLoadFail:'प्रोडक्ट लोड नहीं हुए — इंटरनेट जाँचें',ordersLoadFail:'ऑर्डर लोड नहीं हुए — इंटरनेट जाँचें',lastSync:'आख़िरी अपडेट: {time}',syncFail:'अपडेट नहीं हुआ — इंटरनेट जाँचें',
+st_new:'🆕 नया',st_confirmed:'✅ कन्फर्म',st_preparing:'👨‍🍳 बन रहा है',st_out:'🛵 डिलीवरी पर',st_delivered:'✔ पहुँच गया',st_cancelled:'✖ रद्द',st_refunded:'↩ रिफंड हो गया',cat_all:'सभी',cat_sweets:'मिठाई',cat_namkeen:'नमकीन',cat_cake:'केक',cat_restaurant:'रेस्टोरेंट',cat_decoration:'डेकोरेशन',cat_dairy:'किराना',storeAuto:'🕙 ऑटो (10–8)',storeOpen:'🟢 खुली',storePaused:'⏸ रुकी हुई',catNamkeen:'नमकीन',catCake:'केक',catDecoration:'डेकोरेशन'}};
+let lang='en';try{lang=localStorage.getItem('pmAdminLang')==='hi'?'hi':'en'}catch(_){}
+function t(k,v){let x=(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;if(v)for(const a in v)x=x.split('{'+a+'}').join(v[a]);return x}
+function statusLabel(id){return t('st_'+id)||id}
+function catLabel(id){return t('cat_'+id)||id}
+function applyLang(){
+ document.documentElement.lang=lang==='hi'?'hi':'en';
+ document.title=lang==='hi'?'प्रेम मिष्ठान — एडमिन':'Prem Misthan — Admin';
+ document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t(e.getAttribute('data-i18n'))});
+ document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=t(e.getAttribute('data-i18n-html'))});
+ document.querySelectorAll('[data-i18n-ph]').forEach(e=>{e.placeholder=t(e.getAttribute('data-i18n-ph'))});
+ ['langBtn','langBtnGate'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent=lang==='en'?'हिन्दी':'English'});
+ if(typeof updateSoundBtns==='function')updateSoundBtns();
+ if(typeof updateNotifBtns==='function')updateNotifBtns();
+ if(typeof renderStore==='function')renderStore();
+ if(typeof initPromoCard==='function')initPromoCard(true);
+ document.querySelectorAll('.vLabel').forEach(e=>e.placeholder=t('sizePh'));
+ document.querySelectorAll('.vPrice').forEach(e=>e.placeholder=t('pricePh'));
+ document.querySelectorAll('.vStock').forEach(e=>e.placeholder=t('stockPh'));
+ if(unlocked){renderOrders();renderProducts();loadPromoCount()}
+}
+function toggleLang(){lang=lang==='en'?'hi':'en';try{localStorage.setItem('pmAdminLang',lang)}catch(_){}applyLang()}
+let ratingsData={};
+function ratingFor(p){const r=ratingsData&&p?ratingsData[p.id]:null;
+ if(r&&typeof r==='object'){const vals=Object.values(r).map(x=>Number(x&&x.stars)).filter(x=>x>=1&&x<=5);
+  if(vals.length)return{avg:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length,real:true}}
+ if(p&&Number(p.rating)>0)return{avg:Number(p.rating),count:Number(p.reviews)||0,real:false};
+ return null}
+function overallRating(){let sum=0,n=0;Object.values(ratingsData||{}).forEach(r=>{if(r&&typeof r==='object')Object.values(r).forEach(x=>{const v=Number(x&&x.stars);if(v>=1&&v<=5){sum+=v;n++}})});
+ return n?{avg:sum/n,count:n}:null}
+async function loadRatings(){try{const r=await fetch(FB+'/ratings.json');if(r.ok)ratingsData=await r.json()||{}}catch(_){}}
+function cleanProduct(p){const c={...p};delete c._local;delete c._idx;return c}
+function fbProductList(){return products.filter(x=>x&&!x._local).map(cleanProduct)}
+function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d}
+
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>e.style.display='none',2400)}
+let actx=null,alarmTimer=null,alarmStopAt=0,titleTimer=null,wakeLock=null;
+const BASE_TITLE=document.title;
+function unlockAudio(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+  if(!actx||actx.state==='closed'){actx=new AC()}
+  if(actx.state==='suspended'||actx.state==='interrupted'){const pr=actx.resume();if(pr&&pr.catch)pr.catch(()=>{})}
+  // iPhone Safari: tap ke andar ek chhota silent buffer chalane se hi sound sach me unlock hota hai
+  try{const b=actx.createBuffer(1,1,22050),src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start(0)}catch(_){}
+  return actx;
+ }catch(_){return null}
+}
+// Browser bina tap ke awaz nahi bajane deta — har tap par audio unlock rakho (iPhone par yahi sabse zaroori hai)
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,()=>unlockAudio(),{passive:true}));
+function bellRing(ctx,when){
+ // Tez ghanti: phone speaker par saaf sunai dene wale sur, compressor se bina phate poori awaaz
+ let out=ctx.destination;
+ try{
+  if(!ctx._pmComp){const comp=ctx.createDynamicsCompressor();
+   comp.threshold.value=-18;comp.knee.value=12;comp.ratio.value=12;comp.attack.value=0.002;comp.release.value=0.18;
+   const master=ctx.createGain();master.gain.value=1.0;
+   comp.connect(master);master.connect(ctx.destination);ctx._pmComp=comp}
+  out=ctx._pmComp;
+ }catch(_){}
+ [880,1174.7,1568,2093].forEach((freq,idx)=>{
+  const osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type=idx<2?'triangle':'sine';osc.frequency.value=freq;
+  const t=when+idx*0.14;
+  g.gain.setValueAtTime(0.001,t);
+  g.gain.exponentialRampToValueAtTime(0.95,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.001,t+0.55);
+  osc.connect(g);g.connect(out);
+  osc.start(t);osc.stop(t+0.6);
+ });
+}
+function playBell(){
+ if(!soundOn)return;
+ const ctx=unlockAudio();if(!ctx)return;
+ try{bellRing(ctx,ctx.currentTime)}catch(_){}
+}
+function startOrderAlarm(count,newOrders,durMs){
+ durMs=durMs||20000;
+ const bar=document.getElementById('alarmBar'),sub=document.getElementById('alarmSub');
+ if(bar){bar.style.display='block';
+  if(sub)sub.textContent=t('tapToStop',{n:count});}
+ stopAlarmTimers();
+ alarmStopAt=Date.now()+durMs;
+ const ring=()=>{
+  if(Date.now()>=alarmStopAt){stopOrderAlarm();return}
+  if(soundOn){const ctx=unlockAudio();if(ctx){try{bellRing(ctx,ctx.currentTime);bellRing(ctx,ctx.currentTime+0.55)}catch(_){}}}
+  try{if(navigator.vibrate)navigator.vibrate([400,150,400,150,600])}catch(_){}
+ };
+ ring();
+ alarmTimer=setInterval(ring,1400);
+ let flip=false;
+ titleTimer=setInterval(()=>{document.title=(flip?t('newOrderAlarm')+' ':'')+(lang==='hi'?'प्रेम मिष्ठान — एडमिन':'Prem Misthan — Admin');flip=!flip},800);
+ if(newOrders&&newOrders.length)showOrderNotification(count,newOrders);
+}
+function stopAlarmTimers(){
+ if(alarmTimer){clearInterval(alarmTimer);alarmTimer=null}
+ if(titleTimer){clearInterval(titleTimer);titleTimer=null}
+}
+function stopOrderAlarm(){
+ stopAlarmTimers();alarmStopAt=0;document.title=lang==='hi'?'प्रेम मिष्ठान — एडमिन':'Prem Misthan — Admin';
+ const bar=document.getElementById('alarmBar');if(bar)bar.style.display='none';
+ try{if(navigator.vibrate)navigator.vibrate(0)}catch(_){}
+}
+function updateSoundBtns(){['sndBtn','sndBtn2'].forEach(id=>{const b=document.getElementById(id);if(b){b.classList.toggle('on',soundOn);b.textContent=soundOn?t('soundOn'):t('soundOff')}})}
+function testAlarm(){if(!soundOn){soundOn=true;updateSoundBtns()}const ctx=unlockAudio();const go=()=>{startOrderAlarm(1,null,20000);toast(t('alarmUnlockToast'))};if(ctx&&ctx.state!=='running'&&ctx.resume){ctx.resume().then(go).catch(go)}else go()}
+function notifSupported(){return 'Notification' in window}
+function updateNotifBtns(){
+ const perm=notifSupported()?Notification.permission:'unsupported';
+ const label=perm==='granted'?t('notifOnDone'):
+  perm==='denied'?t('notifBlocked'):
+  perm==='unsupported'?t('notifUnsupported'):
+  t('notifOnBtn');
+ ['notifBtn','notifBtn2'].forEach(id=>{const b=document.getElementById(id);
+  if(b){b.textContent=label;b.classList.toggle('on',perm==='granted')}});
+}
+
+function getVapidKey(){
+ try{const saved=localStorage.getItem('pmbVapidKey');if(saved)return saved.trim()}catch(_){}
+ return VAPID_KEY;
+}
+function setPushStatus(msg){/* status screen par nahi dikhaya jata — Settings simple rakhi hai */}
+async function tokenKeyFor(token){
+ try{
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40);
+ }catch(_){return 't'+Math.abs([...token].reduce((a,c)=>((a*31+c.charCodeAt(0))|0),7)).toString(36)}
+}
+async function registerPushToken(){
+ if(!auth){setPushStatus(t('pushLoginFirst'));return false}
+ const vapidKey=getVapidKey();
+ if(!vapidKey||vapidKey==='PASTE_VAPID_PUBLIC_KEY_HERE'){
+  setPushStatus(t('pushNoKey'));
+  toast(t('pushPasteKey'));return false;
+ }
+ if(!('serviceWorker' in navigator)||!window.firebase||!firebase.messaging){
+  setPushStatus(t('pushNoSupport'));
+  return false;
+ }
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js');
+  await navigator.serviceWorker.ready;
+  const messaging=firebase.messaging();
+  const token=await messaging.getToken({vapidKey,serviceWorkerRegistration:reg});
+  if(!token){setPushStatus(t('pushNoToken'));return false}
+  const key=await tokenKeyFor(token);
+  await fbSend('PUT','/adminTokens/'+key+'.json',{
+   token,email:(auth&&auth.email)||'',enabled:true,
+   userAgent:navigator.userAgent,updatedAt:Date.now()
+  });
+  try{localStorage.setItem('pmbPushTokenKey',key)}catch(_){}
+  messaging.onMessage((payload)=>{
+   const d=(payload&&payload.data)||{};
+   startOrderAlarm(1,[{customerName:(d.body||t('newOrderAlarm')),total:null}],20000);
+  });
+  setPushStatus(t('pushOnOk'));
+  return true;
+ }catch(e){
+  console.error(e);
+  setPushStatus(t('pushFail',{e:(e&&e.code)||(e&&e.message)||'error'}));
+  return false;
+ }
+}
+async function enableNotifications(){
+ unlockAudio();
+ if(!notifSupported()){
+  toast(t('notifNoBrowser'));
+  updateNotifBtns();return;
+ }
+ try{
+  const perm=await Notification.requestPermission();
+  updateNotifBtns();
+  if(perm==='granted'){toast(t('notifOnToast'));const ok=await registerPushToken();if(!ok)testNotification()}
+  else if(perm==='denied')toast(t('notifDeniedToast'));
+  else toast(t('notifNoPerm'));
+ }catch(_){toast(t('notifPermFail'))}
+}
+async function showOrderNotification(count,newOrders){
+ if(!notifSupported()||Notification.permission!=='granted')return;
+ const first=newOrders[0]||{};
+ const nm=first.customerName||first.name||t('customer');
+ const total=first.total!=null?' • ₹'+first.total:'';
+ const title=t('newOrderTitle');
+ const body=count>1?t('newOrdersBody',{n:count}):t('oneOrderBody',{name:nm,total});
+ const opts={body,tag:'pmb-new-order',renotify:true,requireInteraction:true,
+  vibrate:[400,150,400,150,600],icon:undefined,badge:undefined};
+ try{
+  // Home-screen app / service worker ho to usi se bhejo (background mein zyada bharosa)
+  if(navigator.serviceWorker){
+   const reg=await navigator.serviceWorker.getRegistration().catch(()=>null);
+   if(reg&&reg.showNotification){await reg.showNotification(title,opts);return}
+  }
+  const n=new Notification(title,opts);
+  n.onclick=()=>{try{window.focus()}catch(_){}show('orders');stopOrderAlarm();n.close()};
+ }catch(_){}
+}
+function testNotification(){
+ if(!notifSupported()){toast(t('notifNoBrowser'));return}
+ if(Notification.permission!=='granted'){enableNotifications();return}
+ showOrderNotification(1,[{customerName:'Test',total:301}]);
+ toast(t('testNotifSent'));
+}
+async function keepScreenAwake(){
+ try{if(navigator.wakeLock&&!wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(_){}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'){
+  unlockAudio();keepScreenAwake();
+  if(unlocked)loadOrders(); // background se wapas aate hi turant naya order check
+ }
+});
+function toggleSound(){
+ unlockAudio();
+ soundOn=!soundOn;
+ updateSoundBtns();
+ if(!soundOn)stopOrderAlarm();else playBell();
+}
+async function fbFetch(p,opts,retried){
+ await ensureToken();
+ const r=await fetch(authUrl(p),opts);
+ if((r.status===401||r.status===403)&&!retried&&await refreshAuth())return fbFetch(p,opts,true);
+ if(r.status===401||r.status===403){forceLogout(t('sessionExpired'))}
+ return r}
+async function fbGet(p){const r=await fbFetch(p);if(!r.ok)throw new Error(r.status);return r.json()}
+
+/* ---- Promo notification: admin tap kare to promoQueue mein, worker sabko bhejta hai ---- */
+function promoPresets(){const img={
+ rasmalai:'https://user83868.na.imgto.link/public/20261224/a87ba6e0c2c1de069fff9233-31-rasmalai-pastry.jpg',
+ cake:'https://user83868.na.imgto.link/public/20261224/4384b837a43b5e000130216c-27-black-forest-cake.jpg',
+ namkeen:'https://user83868.na.imgto.link/public/20261224/1f27e35544da0986af61dc91-58-besan-ka-sev-namkeen.jpg',
+ mithai:'https://user83868.na.imgto.link/public/20261224/d15271c83234c6eaf545fde8-19-kaju-katli.jpg',
+ dosa:'https://user83868.na.imgto.link/public/20261224/d530b06721fd2e8e8717c6e1-68-masala-dosa.jpg',
+ offer:'https://user83868.na.imgto.link/public/20261224/0ec8be559b38832edaee4adb-04-cream-chop.jpg',
+ birthday:'https://user83868.na.imgto.link/public/20261224/efb5f094d1f8a7d23248d48f-38-happy-birthday-colourful-decoration-set.jpg'};
+ if(lang==='hi')return [
+  ['🍮 रसमलाई','😋 भूख लगी है?','प्रेम मिष्ठान की ताज़ी रसमलाई देखें — घर बैठे ऑर्डर करें!',img.rasmalai],
+  ['🎂 केक','🎂 केक का मन है?','ताज़ा क्रीम केक और बर्थडे केक तैयार हैं — अभी ऑर्डर करें, घर तक डिलीवरी!',img.cake],
+  ['🥨 नमकीन','☕ चाय के साथ कुछ नमकीन?','ताज़ा नमकीन और सेव — शाम की चाय के लिए बिल्कुल सही!',img.namkeen],
+  ['🍬 मिठाई','🍬 मीठा खाने का मन है?','काजू कतली, गुलाब जामुन, क्रीम चॉप — ताज़ी मिठाई तैयार है!',img.mithai],
+  ['🍽️ खाना / डोसा','🍽️ गरमा-गरम खाना?','मसाला डोसा, पनीर चिली — रेस्टोरेंट का खाना घर पर!',img.dosa],
+  ['🎁 ऑफ़र — फ़्री डिलीवरी','🎁 आज का ऑफ़र!','₹301 या उससे ऊपर के ऑर्डर पर डिलीवरी बिल्कुल फ़्री!',img.offer],
+  ['🎉 बर्थडे','🎉 बर्थडे आने वाला है?','केक, कैप, कैंडल, डेकोरेशन — सब कुछ एक ही जगह, प्रेम मिष्ठान पर!',img.birthday],
+  ['✏️ अपना मैसेज लिखें','','','']];
+ return [
+  ['🍮 Rasmalai','😋 Feeling hungry?','Try the fresh Rasmalai from Prem Misthan — order from home!',img.rasmalai],
+  ['🎂 Cake','🎂 In the mood for cake?','Fresh cream cakes and birthday cakes are ready — order now, delivered to your home!',img.cake],
+  ['🥨 Namkeen','☕ Something savoury with tea?','Fresh namkeen and sev — perfect for evening tea!',img.namkeen],
+  ['🍬 Sweets','🍬 Craving something sweet?','Kaju Katli, Gulab Jamun, Cream Chop — fresh sweets are ready!',img.mithai],
+  ['🍽️ Food / Dosa','🍽️ Hot fresh food?','Masala Dosa, Paneer Chilli — restaurant food at home!',img.dosa],
+  ['🎁 Offer — Free Delivery','🎁 Today\'s offer!','Delivery is completely FREE on orders of ₹301 or more!',img.offer],
+  ['🎉 Birthday','🎉 Birthday coming up?','Cake, cap, candle, decoration — everything in one place, at Prem Misthan!',img.birthday],
+  ['✏️ Write your own message','','','']];}
+function fillPromoPreset(){
+ const sel=document.getElementById('promoPreset');if(!sel)return;
+ const p=promoPresets()[+sel.value||0];if(!p)return;
+ document.getElementById('promoTitle').value=p[1];
+ document.getElementById('promoBody').value=p[2];
+ const img=document.getElementById('promoImage');if(img)img.value=p[3]||'';
+ previewPromoImage();
+}
+function previewPromoImage(){
+ const inp=document.getElementById('promoImage'),pv=document.getElementById('promoImagePreview');
+ if(!inp||!pv)return;
+ const u=inp.value.trim();
+ if(/^https:\/\/\S+$/.test(u)){pv.src=u;pv.style.display='block';pv.onerror=()=>{pv.style.display='none'}}
+ else pv.style.display='none';
+}
+function initPromoCard(force){
+ const sel=document.getElementById('promoPreset');if(!sel)return;
+ if(force||!sel.options.length){
+  const cur=sel.value||'0';
+  const custom=+cur===promoPresets().length-1;
+  const keep=custom?[document.getElementById('promoTitle').value,document.getElementById('promoBody').value,document.getElementById('promoImage').value]:null;
+  sel.innerHTML=promoPresets().map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join('');
+  sel.value=cur;
+  if(keep&&(keep[0]||keep[1])){document.getElementById('promoTitle').value=keep[0];document.getElementById('promoBody').value=keep[1];document.getElementById('promoImage').value=keep[2];previewPromoImage()}
+  else fillPromoPreset();
+ }
+}
+async function loadPromoCount(){
+ initPromoCard();
+ const el=document.getElementById('promoCount');if(!el||!auth)return;
+ try{
+  const d=await fbSend('GET','/customerTokens.json');
+  const n=Object.values(d||{}).filter(v=>v&&v.token&&v.enabled!==false).length;
+  el.textContent=n?t('promoCountOn',{n}):t('promoCountNone');
+ }catch(_){el.textContent=t('promoCountFail')}
+}
+async function sendPromo(){
+ const title=document.getElementById('promoTitle').value.trim();
+ const body=document.getElementById('promoBody').value.trim();
+ const image=(document.getElementById('promoImage')||{}).value?document.getElementById('promoImage').value.trim():'';
+ if(image&&!/^https:\/\/\S+$/.test(image)){toast(t('photoLinkBad'));return}
+ const st=document.getElementById('promoStatus');
+ if(!title||!body){toast(t('promoTitleBody'));return}
+ let last=0;try{last=+localStorage.getItem('pmbLastPromoAt')||0}catch(_){}
+ const minsAgo=last?Math.round((Date.now()-last)/60000):null;
+ const warn=(minsAgo!=null&&minsAgo<120)?t('promoRecentWarn',{n:minsAgo}):'';
+ if(!confirm(t('promoConfirm',{title,body,photo:image?t('promoWithPhoto'):t('promoNoPhoto'),warn})))return;
+ const btn=document.getElementById('promoSendBtn');btn.disabled=true;btn.textContent=t('promoSending');
+ try{
+  await fbSend('POST','/promoQueue.json',{title,body,image,status:'pending',createdAt:Date.now(),createdBy:(auth&&auth.email)||''});
+  try{localStorage.setItem('pmbLastPromoAt',String(Date.now()))}catch(_){}
+  toast(t('promoSent'));
+  if(st)st.textContent=t('promoSentNote');
+ }catch(e){
+  toast(t('promoFail'));
+  if(st)st.textContent=t('promoFailNote');
+ }finally{btn.disabled=false;btn.textContent=t('promoSend')}
+}
+
+async function fbSend(method,p,data){const r=await fbFetch(p,{method,headers:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});if(!r.ok)throw new Error(r.status);return r.json()}
+function imgSrc(p){return p.imgUrl||p.imgData||IMGS[p.id]||IMGS[String(p.imgKey||'').replace(/_/g,'-')]||IMGS.placeholder||''}
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+ document.getElementById('view-'+v).classList.add('on');
+ ['orders','products','settings'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('on',x===v));
+ if(v==='settings')loadPromoCount();
+ window.scrollTo(0,0)}
+const AUTH_ERR={'EMAIL_NOT_FOUND':'authEmailNotFound','INVALID_PASSWORD':'authWrongPass',
+ 'INVALID_LOGIN_CREDENTIALS':'authInvalid','USER_DISABLED':'authDisabled',
+ 'TOO_MANY_ATTEMPTS_TRY_LATER':'authTooMany'};
+async function login(){
+ unlockAudio(); // login tap = user gesture, alarm ki awaz unlock
+ const email=document.getElementById('loginEmail').value.trim();
+ const pass=document.getElementById('loginPass').value;
+ const err=document.getElementById('pinErr'),btn=document.getElementById('loginBtn');
+ if(!email||!pass){err.textContent=t('loginBoth');return}
+ err.textContent=t('loggingIn');btn.disabled=true;
+ try{
+  const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+API_KEY,
+   {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email,password:pass,returnSecureToken:true})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){const code=(d.error&&d.error.message)||'';
+   err.textContent=AUTH_ERR[code]?t(AUTH_ERR[code]):t('loginFail',{e:code||r.status});
+   btn.disabled=false;return}
+  auth={idToken:d.idToken,refreshToken:d.refreshToken,email:d.email||email,
+        exp:Date.now()+(+d.expiresIn||3600)*1000};
+  saveAuth();document.getElementById('loginPass').value='';err.textContent='';
+  enterAdmin();
+ }catch(_){err.textContent=t('networkRetry');btn.disabled=false}
+}
+function enterAdmin(){
+ unlocked=true;
+ document.getElementById('pinGate').style.display='none';
+ document.getElementById('app').style.display='block';
+ document.getElementById('tabs').style.display='flex';
+ const em=document.getElementById('adminEmailShow');if(em)em.textContent=(auth&&auth.email)||'—';
+ if(notifSupported()&&Notification.permission==='granted')registerPushToken();
+ unlockAudio();updateNotifBtns();keepScreenAwake();
+ loadAll();
+ if(!window._pmbTimers){window._pmbTimers=true;
+  setInterval(()=>{if(unlocked)loadOrders()},5000);
+  setInterval(()=>{if(unlocked){loadSettings();loadRatings().then(()=>{renderProducts();renderOrders()})}},60000)}
+}
+function forceLogout(msg){
+ unlocked=false;auth=null;saveAuth();
+ document.getElementById('app').style.display='none';
+ document.getElementById('tabs').style.display='none';
+ document.getElementById('pinGate').style.display='flex';
+ const btn=document.getElementById('loginBtn');if(btn)btn.disabled=false;
+ if(msg)document.getElementById('pinErr').textContent=msg;
+}
+function lock(){forceLogout(t('loggedOut'))}
+async function deleteAdminPin(){
+ if(!confirm(t('deletePinConfirm')))return;
+ try{await fbSend('DELETE','/settings/adminPin.json');delete settings.adminPin;
+  toast(t('deletePinDone'))}
+ catch(_){toast(t('deleteFail'))}}
+async function loadAll(){await Promise.all([loadSettings(),loadProducts(),loadOrders(),loadRatings()]);fillSettings();renderProducts();renderOrders()}
+async function loadSettings(){try{settings=await fbGet('/settings.json')||settings;if(settings.shopName)settings.shopName=settings.shopName.replace(/Prem Misthan\s+Bhandar/g,'Prem Misthan');if(settings.address)settings.address=settings.address.replace(/Prem Misthan\s+Bhandar/g,'Prem Misthan')}catch(_){}renderStore()}
+function renderStore(){const m=String(settings.storeMode||'auto').toLowerCase();
+ document.getElementById('stAuto').classList.toggle('on',m==='auto');
+ document.getElementById('stOpen').classList.toggle('on',m==='open');
+ document.getElementById('stPaused').classList.toggle('on',m==='paused'||m==='closed');
+ const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+ const h=ist.getHours()+ist.getMinutes()/60,autoOpen=h>=10&&h<20;
+ const ss=document.getElementById('storeStatus');if(ss)ss.textContent=
+  m==='open'?t('storeOpenManual'):(m==='paused'||m==='closed')?t('storePaused'):
+  autoOpen?t('storeAutoOpen'):t('storeAutoClosed')}
+async function setStore(m){try{await fbSend('PATCH','/settings.json',{storeMode:m,storeOpen:m!=='paused'});
+ settings.storeMode=m;settings.storeOpen=m!=='paused';renderStore();toast(t('storeToast',{m:m.toUpperCase()}))}
+ catch(_){toast(t('networkRetry'))}}
+function orderTime(o){const c=o.createdAt;const d=typeof c==='number'?new Date(c):new Date(c||0);
+ return isNaN(d)?'':d.toLocaleString(lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function orderTs(o){const c=o.createdAt;return typeof c==='number'?c:(Date.parse(c)||0)}
+function isTodayIst(ts){
+ if(!ts)return false;
+ const fmt={timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'};
+ return new Date(ts).toLocaleDateString('en-CA',fmt)===new Date().toLocaleDateString('en-CA',fmt);
+}
+function waTextFor(o,st){
+ const nm=o.customerName||o.name||'';
+ const oid=o.id||o.orderId||'';
+ const shop=settings.shopName||'Prem Misthan';
+ const v={name:nm,oid,shop};
+ if(st==='confirmed')return t('waConfirmed',v);
+ if(st==='preparing')return t('waPreparing',v);
+ if(st==='out')return t('waOut',v);
+ if(st==='delivered')return t('waDelivered',v);
+ if(st==='cancelled')return t('waCancelled',v);
+ if(st==='refunded')return t('waRefunded',v);
+ return t('waDefault',v);
+}
+
+function orderLocationUrl(o){
+ const loc=(o&&o.location)||{};
+ const lat=Number(loc.lat??(o&&o.customerLat)),lng=Number(loc.lng??(o&&o.customerLng));
+ if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat<-90||lat>90||lng<-180||lng>180)return '';
+ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat.toFixed(6)+','+lng.toFixed(6));
+}
+
+let liveMapKey=null, liveMapCoords='';
+function locationUpdatedMs(o){
+ const loc=(o&&o.location)||{};
+ const v=loc.updatedAt??(o&&o.locationUpdatedAt)??loc.capturedAt;
+ const n=typeof v==='number'?v:Date.parse(v||'');
+ return Number.isFinite(n)?n:0;
+}
+function locationFreshness(o){
+ const ms=locationUpdatedMs(o);
+ if(!ms)return {live:false,text:t('locNoTime')};
+ const ageSec=Math.max(0,Math.round((Date.now()-ms)/1000));
+ const age=ageSec<45?t('locJustNow'):ageSec<120?t('locSecAgo',{n:ageSec}):t('locMinAgo',{n:Math.round(ageSec/60)});
+ const live=!!(o&&o.locationLive)&&ageSec<90;
+ return {live,ageSec,text:live?'LIVE • '+age:t('locLast',{age})+(o&&o.locationLive?t('locBg'):'')};
+}
+function openLiveMap(k){
+ liveMapKey=k;liveMapCoords='';
+ document.getElementById('liveMapModal').classList.add('on');
+ refreshLiveMap(true);
+}
+function closeLiveMap(){
+ liveMapKey=null;
+ document.getElementById('liveMapModal').classList.remove('on');
+ document.getElementById('liveMapFrame').src='about:blank';
+}
+function refreshLiveMap(force){
+ if(!liveMapKey)return;
+ const o=orders[liveMapKey];
+ const title=document.getElementById('liveMapTitle'),meta=document.getElementById('liveMapMeta'),
+       frame=document.getElementById('liveMapFrame'),open=document.getElementById('liveMapOpen'),dir=document.getElementById('liveMapDir');
+ if(!o||!orderLocationUrl(o)){
+  meta.textContent=t('locNotFound');
+  return;
+ }
+ const loc=o.location||{},lat=Number(loc.lat??o.customerLat),lng=Number(loc.lng??o.customerLng);
+ const coords=lat.toFixed(6)+','+lng.toFixed(6);
+ const fresh=locationFreshness(o);
+ title.textContent='🧭 '+(o.customerName||o.name||t('customer'))+' — '+(lang==='hi'?'लाइव लोकेशन':'Live Location');
+ meta.innerHTML=(fresh.live?'<span class="liveDot"></span><b>LIVE</b>':'<span class="staleDot"></span><b>'+esc(fresh.text)+'</b>')
+  +' • Order '+esc(o.id||o.orderId||liveMapKey)
+  +(loc.accuracy?' • ±'+esc(loc.accuracy)+'m':'')
+  +'<br>'+esc(o.address||'')+(o.pincode?' — '+esc(o.pincode):'')
+  +'<br>'+t('phoneLbl')+esc(o.phone||'');
+ open.href=orderLocationUrl(o);
+ dir.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(coords);
+ if(force||coords!==liveMapCoords){
+  liveMapCoords=coords;
+  frame.src='https://www.google.com/maps?q='+encodeURIComponent(coords)+'&z=17&output=embed';
+ }
+}
+function printSlip(k){
+ const o=orders[k];if(!o)return;
+ const shop=esc(settings.shopName||'Prem Misthan');
+ const oid=esc(o.id||o.orderId||k);
+ const dc=+(o.deliveryCharge||0),sub=o.subtotal??(totalGuess=>totalGuess)(Math.max(0,(o.total??0)-dc)),pay=paymentInfo(o),total=pay.total,adv=pay.paid,bal=pay.balance;
+ const rows=(o.items||[]).map(i=>`<tr><td>${i.pno?'['+esc(i.pno)+'] ':''}${esc(i.name)} (${esc(i.variant||'')})${i.cakeMsg?`<br><small><b>${t('cakeLbl')}</b> ${esc(i.cakeMsg)}</small>`:''}</td><td style="text-align:center">×${i.qty}</td><td style="text-align:right">${rs(i.amount??(i.price*i.qty))}</td></tr>`).join('');
+ const w=window.open('','_blank','width=380,height=600');if(!w){toast(t('popupBlocked'));return}
+ w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${t('bill')} ${oid}</title><style>body{font-family:Arial,sans-serif;max-width:300px;margin:0 auto;padding:12px;color:#111;font-size:13px}h2{margin:0;text-align:center;font-size:18px}p{margin:3px 0;text-align:center;font-size:12px}hr{border:0;border-top:1px dashed #333;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:4px 2px;vertical-align:top}.tot{font-size:14px;font-weight:bold}</style></head><body><h2>${shop}</h2><p>${esc(settings.address||'')}</p><p>Ph: ${esc(settings.whatsapp||'7366034767')}</p><hr><div><b>${lang==='hi'?'ऑर्डर':'Order'}:</b> ${oid}</div><div><b>${lang==='hi'?'तारीख़':'Date'}:</b> ${esc(orderTime(o))}</div><div><b>${t('customer')}:</b> ${esc(o.customerName||o.name||'')} (${esc(o.phone||'')})</div><div><b>${lang==='hi'?'प्रकार':'Mode'}:</b> ${(o.mode||o.fulfilment)==='pickup'?t('storePickup'):(pay.isFull?t('homeDeliveryPlain'):t('homeDelivery'))}</div><div><b>${t('address')}:</b> ${esc(o.address||'')}${o.pincode?' - '+esc(o.pincode):''}</div>${orderLocationUrl(o)?`<div><b>${lang==='hi'?'लोकेशन':'Location'}:</b> <a href="${orderLocationUrl(o)}">${orderLocationUrl(o)}</a></div>`:''}<div><b>${lang==='hi'?'समय':'Slot'}:</b> ${esc(o.slot||o.timeSlot||'')}</div><hr><table><tr><th style="text-align:left">${lang==='hi'?'आइटम':'Item'}</th><th>${lang==='hi'?'मात्रा':'Qty'}</th><th style="text-align:right">${lang==='hi'?'रकम':'Amt'}</th></tr>${rows}</table><hr><table><tr><td>${lang==='hi'?'उप-कुल':'Subtotal'}</td><td style="text-align:right">${rs(sub)}</td></tr><tr><td>${t('delivery')}</td><td style="text-align:right">${dc>0?rs(dc):t('free')}</td></tr><tr class="tot"><td>${t('totalLbl')}</td><td style="text-align:right">${rs(total)}</td></tr><tr><td>${pay.isFull?t('paidOnlineFull'):rs(adv)+' '+t('advancePaidLbl')}</td><td style="text-align:right">-${rs(adv)}</td></tr><tr class="tot"><td>${t('balanceDue')}</td><td style="text-align:right">${rs(bal)}</td></tr></table><p style="margin-top:10px">${t('thankYou')}</p><script>window.onload=function(){window.print()}<\/script></body></html>`);
+ w.document.close();
+}
+async function loadOrders(){
+ let freshData=null;
+ try{freshData=await fbGet('/orders.json')||{}}catch(_){
+  const ss=document.getElementById('syncStatus');if(ss)ss.textContent=t('syncFail');
+  if(!loadOrders._warned||Date.now()-loadOrders._warned>120000){loadOrders._warned=Date.now();toast(t('ordersLoadFail'))}
+  return}
+ const keys=Object.keys(freshData);
+ let seenKeys=new Set();
+ try{seenKeys=new Set(JSON.parse(localStorage.getItem('pmAlarmSeen')||'[]'))}catch(_){}
+ const isNewOrder=k=>(freshData[k]?.status||'new')==='new';
+ const recentNew=k=>{const ts=orderTs(freshData[k]);return ts&&Date.now()-ts<15*60*1000};
+ let brandNew=[];
+ if(knownOrderKeys!==null){
+  brandNew=keys.filter(k=>!knownOrderKeys.has(k)&&isNewOrder(k));
+ }else{
+  // App band tha aur order aa gaya: dobara khulne par bhi (15 minute ke andar ka, pehle na dekha) alarm baje
+  brandNew=keys.filter(k=>!seenKeys.has(k)&&isNewOrder(k)&&recentNew(k));
+ }
+ if(brandNew.length){
+  startOrderAlarm(brandNew.length,brandNew.map(k=>freshData[k]));
+  toast(t('newOrderToast',{n:brandNew.length}));
+ }
+ knownOrderKeys=new Set(keys);
+ try{localStorage.setItem('pmAlarmSeen',JSON.stringify(keys.slice(-300)))}catch(_){}
+ orders=freshData;
+ const ss=document.getElementById('syncStatus');
+ if(ss)ss.textContent=t('lastSync',{time:new Date().toLocaleTimeString(lang==='hi'?'hi-IN':'en-IN',{hour:'numeric',minute:'2-digit'})});
+ renderOrders();
+ refreshLiveMap(false);
+}
+function tlTime(v){if(!v)return'';const d=new Date(v);if(isNaN(d))return'';
+ return d.toLocaleDateString(lang==='hi'?'hi-IN':'en-IN',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})
+ +' - '+d.toLocaleTimeString(lang==='hi'?'hi-IN':'en-IN',{hour:'numeric',minute:'2-digit'})}
+function orderTimelineHtml(o){
+ const st=String(o.status||'new').toLowerCase();
+ const hist=(o.statusHistory&&typeof o.statusHistory==='object')?o.statusHistory:{};
+ const order=['new','confirmed','preparing','out','delivered'];
+ const idx=order.indexOf(st);
+ const steps=[
+  ['confirmed',hist.confirmed||hist.new||o.createdAt,idx>=0],
+  ['preparing',hist.preparing,idx>=2],
+  ['out',hist.out,idx>=3],
+  ['delivered',hist.delivered,st==='delivered']];
+ if(st==='cancelled')steps.push(['cancelled',hist.cancelled||o.statusUpdatedAt,true]);
+ if(st==='refunded'||o.refundStatus==='refunded')steps.push(['refunded',hist.refunded||o.refundedAt,true]);
+ return `<div class="timeline"><h4>${t('timeline')}</h4>`+steps.map(([k,when,done])=>
+  `<div class="tlRow ${done?'done':''} ${(k==='cancelled')?'bad':''}"><span class="tlDot"></span><div><b>${esc(statusLabel(k))}</b>${when?`<span>${esc(tlTime(when))}</span>`:''}</div></div>`).join('')+'</div>'}
+function renderOrders(){
+ const active=document.activeElement;
+ if(active&&active.tagName==='SELECT'&&active.closest&&active.closest('#orderList'))return; // status chun rahe ho to list refresh mat karo
+ const scrollY=window.scrollY;
+ const all=Object.entries(orders||{}).filter(([,o])=>o&&typeof o==='object').map(([k,o])=>({k,...o})).sort((a,b)=>orderTs(b)-orderTs(a));
+ const fresh=all.filter(o=>(o.status||'new').toLowerCase()==='new').length;
+ const today=all.filter(o=>isTodayIst(orderTs(o)));
+ const todaySales=today.filter(o=>!['cancelled','refunded'].includes((o.status||'new').toLowerCase())).reduce((a,o)=>a+(+o.total||0),0);
+ const pending=all.filter(o=>!['delivered','cancelled','refunded'].includes((o.status||'new').toLowerCase())).length;
+ const overall=overallRating();
+ const oc=document.getElementById('orderCount');if(oc)oc.textContent=t('ordersCount',{n:all.length})+(fresh?t('newCount',{n:fresh}):'');
+ const os=document.getElementById('orderStats');if(os)os.innerHTML=`
+  <div class="stat"><span>${t('todayOrders')}</span><b>${today.length}</b></div>
+  <div class="stat"><span>${t('todaySales')}</span><b>${rs(todaySales)}</b></div>
+  <div class="stat"><span>${t('pending')}</span><b>${pending}</b></div>
+  <div class="stat"><span>${t('avgRating')}</span><b>${overall?'⭐ '+overall.avg.toFixed(1):'—'}</b></div>`;
+ const badge=document.getElementById('newBadge');if(badge){badge.style.display=fresh?'block':'none';badge.textContent=fresh}
+ const counts={all:all.length};
+ STATUS.forEach(([id])=>{counts[id]=all.filter(o=>(o.status||'new').toLowerCase()===id).length});
+ const of=document.getElementById('orderFilters');if(of)of.innerHTML=[['all'],...STATUS].map(([id])=>
+  `<button class="pill ${orderFilter===id?'on':''}" onclick="orderFilter='${id}';renderOrders()">${id==='all'?t('all'):statusLabel(id)} (${counts[id]||0})</button>`
+ ).join('');
+ const q=((document.getElementById('oq')||{}).value||'').toLowerCase().trim();
+ const list=all.filter(o=>(orderFilter==='all'||(o.status||'new').toLowerCase()===orderFilter)
+  &&(!q||((o.id||o.orderId||o.k||'')+' '+(o.customerName||o.name||'')+' '+(o.phone||'')).toLowerCase().includes(q)));
+ const ol=document.getElementById('orderList');if(!ol)return;
+ ol.innerHTML=list.length?list.map(o=>{
+  const st=(o.status||'new').toLowerCase();
+  const mode=o.mode||o.fulfilment||'delivery';
+  const pay=paymentInfo(o),total=pay.total,adv=pay.paid,bal=pay.balance;
+  const ref=o.advanceRef||o.advanceRefId||'';
+  const waMsg=waTextFor(o,st);
+  const ph=phoneDigits(o.phone);
+  const key=String(o.k).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  return `<div class="card"><div class="top"><div>
+   <span class="oid">${esc(o.id||o.orderId||o.k)}</span>
+   <div class="meta">${orderTime(o)} • ${mode==='delivery'?(pay.isFull?t('homeDeliveryPlain'):t('homeDelivery')):t('storePickup')}${o.slot||o.timeSlot?' • 🕙 '+esc(o.slot||o.timeSlot):''}</div>
+   <div><b>${esc(o.customerName||o.name||'')}</b> • ${esc(o.phone||'')}</div>
+   <div class="meta">📍 ${esc(o.address||'')}${o.pincode?' — '+esc(o.pincode):''}</div>
+   ${orderLocationUrl(o)?`<div class="meta">${locationFreshness(o).live?'<span class="liveDot"></span>':'<span class="staleDot"></span>'}<a href="#" onclick="openLiveMap('${key}');return false" style="color:var(--burg);font-weight:800">${t('locMapLink',{live:locationFreshness(o).live?'LIVE ':''})}</a> • ${esc(locationFreshness(o).text)}${o.location&&o.location.accuracy?' • ±'+esc(o.location.accuracy)+'m':''}</div>`:''}
+   ${o.note?`<div class="meta">📝 ${esc(o.note)}</div>`:''}
+  </div><span class="status st-${STATUS.some(x=>x[0]===st)?st:'unknown'}">${esc(statusLabel(st))}</span></div>
+  <div class="items">${(o.items||[]).map(i=>`• ${i.pno?'['+esc(i.pno)+'] ':''}${esc(i.name)} (${esc(i.variant||'')}) ×${i.qty} — ${rs(i.amount??(i.price*i.qty))}${o.ratings&&Number(o.ratings[i.id])>0?` <span class="rateChip">⭐ ${Number(o.ratings[i.id])} ${t('yourRating')}</span>`:''}${i.cakeMsg?`<br><span class="cakeMsg">${t('cakeLbl')} ${esc(i.cakeMsg)}</span>`:''}`).join('<br>')}</div>
+  <div><span class="payBadge ${pay.isFull?'full':'cod'}">${pay.isFull?t('paidOnlineFull')+' '+rs(adv):(mode==='delivery'?t('codLbl')+' • ':'')+rs(adv)+' '+t('advancePaidLbl')} • ${t('balanceDue')} ${rs(bal)}</span></div>
+  <div class="money"><span>${t('totalLbl')} <b>${rs(total)}</b></span><span>${pay.isFull?t('paidOnlineFull'):t('advancePaidLbl')} <b>${rs(adv)}</b>${ref?' (Ref: '+esc(ref)+')':''}</span><span>${t('balanceDue')} <b>${rs(bal)}</b></span>${o.discount?`<span>${t('discount')} −${rs(o.discount)}</span>`:''}<span>${t('delivery')} <b>${+(o.deliveryCharge||0)>0?rs(o.deliveryCharge):t('free')}</b></span></div>
+  ${orderTimelineHtml(o)}
+  <label style="display:block;margin-top:12px">${t('changeStatus')}</label>
+  <select onchange="setStatus('${key}',this.value)" style="margin-bottom:4px">
+   ${STATUS.map(x=>`<option value="${x[0]}" ${x[0]===st?'selected':''}>${statusLabel(x[0])}</option>`).join('')}</select>
+  <div class="btnrow">
+   <a class="btn ghost small" href="tel:${esc(ph)}">${t('call')}</a>
+   <button class="btn ghost small" onclick="printSlip('${key}')">${t('billBtn')}</button>
+   ${orderLocationUrl(o)?`<button class="btn ghost small" onclick="openLiveMap('${key}')">${locationFreshness(o).live?t('liveMap'):t('locationMap')}</button>`:''}
+   <a class="btn wa small" target="_blank" rel="noopener" href="https://wa.me/91${esc(ph)}?text=${encodeURIComponent(waMsg)}">💬 WhatsApp</a>
+  </div></div>`}).join('')
+ :`<div class="empty">${t('noOrdersFilter')}</div>`;
+ if(Math.abs(window.scrollY-scrollY)>2)window.scrollTo(0,scrollY);
+}
+async function setStatus(k,st){
+ const cur=orders[k]||{};
+ const curSt=String(cur.status||'new').toLowerCase();
+ if(curSt===st){toast(t('statusSame'));renderOrders();return}
+ const now=new Date().toISOString();
+ const hist=(cur.statusHistory&&typeof cur.statusHistory==='object')?cur.statusHistory:{};
+ const patch={status:st,statusUpdatedAt:now};
+ // Timeline ke beech wale step chhoot jayein to unka time bhi bhar do (purana time kabhi mat badlo)
+ const flow=['new','confirmed','preparing','out','delivered'];
+ const ti=flow.indexOf(st);
+ if(ti>0)for(let i=1;i<=ti;i++){const step=flow[i];if(!hist[step])patch['statusHistory/'+step]=now}
+ if(!hist[st])patch['statusHistory/'+st]=now;
+ if(st==='refunded'){patch.refundStatus='refunded';patch.refundedAt=now}
+ try{await fbSend('PATCH','/orders/'+encodeURIComponent(k)+'.json',patch);
+  if(orders[k]){orders[k].status=st;orders[k].statusUpdatedAt=now;
+   orders[k].statusHistory={...hist};
+   Object.keys(patch).forEach(key=>{if(key.startsWith('statusHistory/'))orders[k].statusHistory[key.slice(14)]=patch[key]});
+   if(st==='refunded'){orders[k].refundStatus='refunded';orders[k].refundedAt=now}}
+  renderOrders();toast(t('statusUpdated'))}
+ catch(_){toast(t('networkRetry'));loadOrders()}}
+async function loadProducts(){try{const p=await fbGet('/products.json');
+ const entries=Array.isArray(p)?p.map((v,i)=>[i,v]):(p?Object.entries(p):[]);
+ products=entries.filter(([,v])=>v&&typeof v==='object').map(([i,v])=>({...v,_idx:Number(i)}));
+ const ids=new Set(products.map(x=>x.id));
+ NEW45.forEach(x=>{if(!ids.has(x.id))products.push({...x,_local:true})});
+ }catch(_){if(!products.length)products=NEW45.map(x=>({...x,_local:true}));toast(t('productsLoadFail'))}renderProducts()}
+function renderProducts(){
+ const pills=document.getElementById('pills');if(!pills)return;
+ pills.innerHTML=CATS.map(c=>`<button class="pill ${cat===c[0]?'on':''}" onclick="cat='${c[0]}';renderProducts()">${esc(catLabel(c[0]))}</button>`).join('');
+ const q=((document.getElementById('pq')||{}).value||'').toLowerCase();
+ const list=products.map((p,i)=>({p,i})).filter(({p})=>p&&(cat==='all'||p.cat===cat)&&(!q||((p.en||'')+' '+(p.hi||'')+' '+pnoOf(p)+' '+(p.id||'')).toLowerCase().includes(q)));
+ const pc=document.getElementById('prodCount');if(pc)pc.textContent=t('itemsCount',{n:products.filter(Boolean).length});
+ const pl=document.getElementById('prodList');if(!pl)return;
+ pl.innerHTML=list.length?list.map(({p,i})=>{const r=ratingFor(p);return `<div class="prow">
+  <img loading="lazy" src="${esc(imgSrc(p))}" alt="" onerror="this.onerror=null;this.src=IMGS.placeholder">
+  <div class="grow"><b>${pnoOf(p)?'['+esc(pnoOf(p))+'] ':''}${esc(lang==='hi'&&p.hi?p.hi:p.en)}</b>${p._local?` <span class="status st-new">${t('newBadge')}</span>`:''}${p.hidden?` <span class="status st-cancelled">${t('hiddenBadge')}</span>`:''}
+   <div class="meta">${esc(catLabel(p.cat))} • ${(p.variants||[]).map(v=>esc(v.label)+' '+rs(v.price)).join(' • ')}</div>
+   <div>${r?`<span class="rateChip">⭐ ${r.avg.toFixed(1)} (${r.count} ${t('ratingsWord')})</span>`:`<span class="rateChip rateNew">${t('newItemTag')}</span>`}</div>
+   <div class="tgl"><label class="switch"><input type="checkbox" ${p.inStock!==false?'checked':''} onchange="toggleStock(${i},this.checked)"><span class="sl"></span></label>
+   ${p.inStock!==false?t('inStock'):'<span style="color:var(--red)">'+t('outOfStock')+'</span>'}</div>
+  </div>
+  <button class="btn ghost small" onclick="openEdit(${i})">${t('edit')}</button></div>`}).join('')
+ :`<div class="empty">${t('noItem')}</div>`}
+async function toggleStock(i,on){try{
+ if(products[i]&&products[i]._local){
+  if(!confirm(t('localConfirm'))){renderProducts();return}
+  const item=cleanProduct({...products[i],inStock:on});
+  await fbSend('PUT','/products.json',[...fbProductList(),item]);
+  await loadProducts();toast(t('addedToDb'));return}
+ await fbSend('PATCH','/products/'+(products[i]._idx??i)+'.json',{inStock:on});
+ products[i].inStock=on;renderProducts();toast(on?t('stockOnToast'):t('stockOffToast'))}
+ catch(_){toast(t('networkRetry'));loadProducts()}}
+function addVarRow(label,price,stock){
+ const d=document.createElement('div');d.className='vrow';
+ d.innerHTML=`<input type="text" class="vLabel" placeholder="${t('sizePh')}" value="${esc(label)}">
+ <input type="number" class="vPrice" placeholder="${t('pricePh')}" value="${price===''||price==null?'':esc(price)}" style="flex:0 0 88px">
+ <input type="number" class="vStock" placeholder="${t('stockPh')}" value="${stock===''||stock==null?'':esc(stock)}" style="flex:0 0 74px">
+ <button class="btn danger small rm" onclick="this.parentElement.remove()">✖</button>`;
+ document.getElementById('eVars').appendChild(d)}
+function mithaiPreset(){const kg=prompt(t('mithaiPrompt'));if(!kg||isNaN(kg))return;
+ document.getElementById('eVars').innerHTML='';
+ addVarRow('250 g',Math.round(kg/4),25);addVarRow('500 g',Math.round(kg/2),18);addVarRow('1 kg',+kg,12)}
+function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('item-'+Date.now())}
+function openEdit(i){editIdx=i;editImgData=null;
+ const p=i>=0?products[i]:{en:'',hi:'',cat:'sweets',descEn:'',descHi:'',variants:[],inStock:true,hidden:false};
+ document.getElementById('editTitle').textContent=i>=0?t('editItem'):t('newItem');
+ document.getElementById('ePhoto').src=i>=0?imgSrc(p):(IMGS.placeholder||'');
+ document.getElementById('eFile').value='';
+ document.getElementById('eEn').value=p.en||'';document.getElementById('eHi').value=p.hi||'';
+ document.getElementById('eCat').value=p.cat||'sweets';
+ document.getElementById('eDescEn').value=p.descEn||'';document.getElementById('eDescHi').value=p.descHi||'';
+ document.getElementById('eVars').innerHTML='';
+ (p.variants&&p.variants.length?p.variants:[{label:'',price:'',stock:''}]).forEach(v=>addVarRow(v.label,v.price,v.stock??''));
+ document.getElementById('eStock').checked=p.inStock!==false;
+ document.getElementById('eHidden').checked=!!p.hidden;
+ document.getElementById('eDelete').style.display=i>=0?'block':'none';
+ document.getElementById('editModal').classList.add('on')}
+function closeEdit(){document.getElementById('editModal').classList.remove('on')}
+function photoChosen(ev){const f=ev.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const max=640,sc=Math.min(1,max/img.width);
+  const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  editImgData=c.toDataURL('image/jpeg',0.72);
+  document.getElementById('ePhoto').src=editImgData;URL.revokeObjectURL(img.src)};
+ img.onerror=()=>{toast(t('networkRetry'));URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)}
+async function saveItem(){
+ const en=document.getElementById('eEn').value.trim();
+ if(!en){toast(t('enterName'));return}
+ const oldVars=(editIdx>=0&&products[editIdx]?.variants)||[];
+ const vars=[...document.querySelectorAll('#eVars .vrow')].map((r,i)=>{
+  const stockRaw=r.querySelector('.vStock').value.trim();
+  const prevId=oldVars[i]?.id||('v'+i);
+  const v={id:prevId,label:r.querySelector('.vLabel').value.trim()||'1 piece',price:+r.querySelector('.vPrice').value||0};
+  if(stockRaw!=='')v.stock=Math.max(0,+stockRaw||0);
+  else if(typeof oldVars[i]?.stock==='number')v.stock=oldVars[i].stock;
+  return v;
+ }).filter(v=>v.price>0);
+ if(!vars.length){toast(t('enterSizePrice'));return}
+ const btn=document.getElementById('eSave');btn.disabled=true;btn.textContent=t('saving');
+ try{
+  if(editIdx>=0&&products[editIdx]&&products[editIdx]._local){
+   const p={...products[editIdx],en,hi:document.getElementById('eHi').value.trim(),
+   cat:document.getElementById('eCat').value,descEn:document.getElementById('eDescEn').value.trim(),
+   descHi:document.getElementById('eDescHi').value.trim(),variants:vars,
+   inStock:document.getElementById('eStock').checked,hidden:document.getElementById('eHidden').checked};
+   const clean=cleanProduct(p);if(editImgData)clean.imgData=editImgData;
+   await fbSend('PUT','/products.json',[...fbProductList(),clean]);await loadProducts();
+  }else if(editIdx>=0){const p={...products[editIdx],en,hi:document.getElementById('eHi').value.trim(),
+   cat:document.getElementById('eCat').value,descEn:document.getElementById('eDescEn').value.trim(),
+   descHi:document.getElementById('eDescHi').value.trim(),variants:vars,
+   inStock:document.getElementById('eStock').checked,hidden:document.getElementById('eHidden').checked};
+   if(editImgData)p.imgData=editImgData;
+   const idx=products[editIdx]._idx??editIdx;
+   await fbSend('PUT','/products/'+idx+'.json',cleanProduct(p));products[editIdx]={...p,_idx:idx};
+  }else{let id=slug(en);if(products.some(p=>p&&p.id===id))id=id+'-'+Date.now().toString(36);
+   const p={id,en,hi:document.getElementById('eHi').value.trim(),cat:document.getElementById('eCat').value,
+    descEn:document.getElementById('eDescEn').value.trim(),descHi:document.getElementById('eDescHi').value.trim(),
+    imgKey:id.replace(/-/g,'_'),variants:vars,inStock:document.getElementById('eStock').checked,
+    hidden:document.getElementById('eHidden').checked};
+   if(editImgData)p.imgData=editImgData;
+   await fbSend('PUT','/products.json',[...fbProductList(),cleanProduct(p)]);await loadProducts();}
+  closeEdit();renderProducts();toast(t('savedToast'));
+ }catch(_){toast(t('networkRetry'))}
+ btn.disabled=false;btn.textContent=t('save')}
+async function deleteItem(){if(editIdx<0)return;
+ if(products[editIdx]&&products[editIdx]._local){toast(t('localDeleteToast'));return}
+ const p=products[editIdx];
+ if(!confirm(t('deleteConfirm',{name:p.en})))return;
+ try{const next=products.filter((x,i)=>x&&!x._local&&i!==editIdx).map(cleanProduct);
+  await fbSend('PUT','/products.json',next);await loadProducts();
+  closeEdit();renderProducts();toast(t('deletedToast'))}
+ catch(_){toast(t('networkRetry'))}}
+function fillSettings(){
+ document.getElementById('sName').value=settings.shopName||'Prem Misthan';
+ document.getElementById('sWa').value=settings.whatsapp||'7366034767';
+ document.getElementById('sAddr').value=settings.address||'Prem Misthan, Shahpur, Bhojpur, Bihar 802165, near Lakad Baba';
+ document.getElementById('sMin').value=settings.minOrder||301;
+ document.getElementById('sSmallFee').value=settings.smallOrderDeliveryFee!=null?settings.smallOrderDeliveryFee:30;
+ document.getElementById('sTimings').value=settings.timings||'10:00 AM – 8:00 PM'}
+async function saveSettings(){
+ const wa=phoneDigits(document.getElementById('sWa').value);
+ if(!document.getElementById('sName').value.trim()){toast(t('shopNameEmpty'));return}
+ if(wa.length!==10){toast(t('waInvalid'));return}
+ const data={shopName:document.getElementById('sName').value.trim(),
+  whatsapp:wa,
+  address:document.getElementById('sAddr').value.trim(),
+  minOrder:+document.getElementById('sMin').value||301,
+  smallOrderDeliveryFee:Math.max(0,+document.getElementById('sSmallFee').value||0),
+  timings:document.getElementById('sTimings').value.trim()};
+ try{await fbSend('PATCH','/settings.json',data);Object.assign(settings,data);toast(t('settingsSaved'))}
+ catch(_){toast(t('networkRetry'))}}
+applyLang();
+loadAuth();
+if(auth&&auth.refreshToken){ensureToken().then(ok=>{if(ok)enterAdmin()}).catch(()=>{})}
+document.getElementById('editModal').addEventListener('click',e=>{if(e.target.id==='editModal')closeEdit()});
+document.getElementById('liveMapModal').addEventListener('click',e=>{if(e.target.id==='liveMapModal')closeLiveMap()});
+</script></body></htm
